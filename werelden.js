@@ -265,7 +265,7 @@ function podium(sid, { titel, boven, onder }) {
   const decor = sc.decor(), knip = decor.lastIndexOf('<g class="sfeer"');
   verlaatPodium();
   app.innerHTML = `<div class="speel" id="speel">
-    <svg viewBox="0 0 1000 690" id="svg" preserveAspectRatio="xMidYMid slice"><g id="wereld">${decor.slice(0, knip)}<g id="cast"></g></g>${decor.slice(knip)}</svg>
+    <svg viewBox="0 0 1000 690" id="svg" preserveAspectRatio="xMidYMid slice"><g id="wereld">${decor.slice(0, knip)}<g id="cast"></g><g id="schatten"></g></g>${decor.slice(knip)}</svg>
     <div id="bubbels"></div><div id="label"></div>
     <div class="hud-top">
       <button class="glas rond" id="terug" aria-label="Terug">←</button>
@@ -303,6 +303,21 @@ function podium(sid, { titel, boven, onder }) {
     }).join('');
   }
   tekenCast([...zicht]);
+
+  // verborgen schatten: 3 gouden sterren per wereld, tikken = bonus
+  const gevonden = () => (S.schatten && S.schatten[sid]) || [];
+  $('#schatten').innerHTML = (sc.schatten || []).map(([x, y], k) => gevonden().includes(k) ? '' :
+    `<g class="schat" data-k="${k}" transform="translate(${x} ${y})"><circle class="gloei" r="24" fill="url(#g-gloed)"/><g class="schitter"><path d="M0,-14 l4.5,9.5 10.5,1 -8,7.5 2.5,10.5 -9.5,-5.5 -9.5,5.5 2.5,-10.5 -8,-7.5 10.5,-1Z" fill="url(#g-goud)" stroke="#fff6d0" stroke-width="1.5"/></g></g>`).join('');
+  $('#schatten').addEventListener('click', e => {
+    const g = e.target.closest('.schat'); if (!g) return; e.stopPropagation();
+    const k = +g.dataset.k, [x, y] = sc.schatten[k];
+    S.schatten = S.schatten || {}; S.schatten[sid] = [...gevonden(), k]; bewaar();
+    const [sx, sy] = naarScherm(x, y);
+    g.remove(); piep([880, 1175, 1568], 0.08); geefXP(15);
+    for (let n = 0; n < 10; n++) { const el = document.createElement('span'); el.className = 'spetter'; el.textContent = ['⭐', '✨'][n % 2]; const h = Math.random() * 6.28, a = 50 + Math.random() * 60;
+      el.style.left = sx + 'px'; el.style.top = sy + 'px'; el.style.setProperty('--dx', Math.cos(h) * a + 'px'); el.style.setProperty('--dy', Math.sin(h) * a + 'px'); document.body.appendChild(el); setTimeout(() => el.remove(), 1100); }
+    toast(`⭐ Schat gevonden! ${gevonden().length}/${sc.schatten.length} · +15 XP`);
+  });
 
   // bubbels
   let laatste = null;
@@ -382,7 +397,7 @@ function podium(sid, { titel, boven, onder }) {
     confetti(); piep([523, 659, 784, 1047], 0.12);
   }
 
-  return { sc, zicht, tekenCast, focus, naarScherm, bubbel, wisBubbel, paneel, verteller, zetCoco, reageer, sterErbij, misser, toast, zetBalk, feest, telSterren: () => sterren };
+  return { sc, zicht, tekenCast, focus, naarScherm, schatten: () => gevonden().length, bubbel, wisBubbel, paneel, verteller, zetCoco, reageer, sterErbij, misser, toast, zetBalk, feest, telSterren: () => sterren };
 }
 
 const vervangScherm = fn => { opruimen(); stapel[stapel.length - 1] = fn; fn(); };
@@ -504,7 +519,7 @@ function leerWoorden(sid) {
 function speelScene(id) {
   const sc = SCENES[id];
   const P = podium(id, { titel: sc.titel, boven: '▶ Missie', onder: '🇫🇷 ' + sc.fr });
-  let stap = 0, fouten = 0, zoekModus = null;
+  let stap = 0, fouten = 0, zoekModus = null, laatsteSpreker = null;
   const bewaard = stand('missieStand', id);
   if (bewaard && bewaard.stap > 0 && bewaard.stap < sc.stappen.length) {
     stap = bewaard.stap; fouten = bewaard.fouten || 0;
@@ -537,6 +552,7 @@ function speelScene(id) {
     if (s.t === 'verteller') { if (s.geluid === 'bel') schoolbel(); P.verteller(s.nl, verderKnop()); bindVerder(); }
 
     else if (s.t === 'zeg') {
+      laatsteSpreker = s.wie;
       const start = () => { P.bubbel(s.wie, s.fr, s.nl); spreekAls(s.wie, s.fr); };
       if (s.kom && !P.zicht.has(s.wie)) { P.zicht.add(s.wie); P.tekenCast(s.wie); later(start, 800); } else start();
       P.paneel('', `<div class="rij"><button class="btn wit" id="nogeens">🔊 Nog eens</button><button class="btn wit" id="vertaal">🇳🇱 Wat betekent het?</button><button class="btn" id="verder">Verder →</button></div>`);
@@ -546,8 +562,9 @@ function speelScene(id) {
     }
 
     else if (s.t === 'keuze') {
-      const opties = schud(s.opties);
-      P.paneel(s.vraag, `<div class="dkeuzes">${opties.map((o, k) => `<button class="optie" data-k="${k}">${esc(o.fr)}</button>`).join('')}</div><div id="na"></div>`);
+      const opties = schud(s.opties), begin = Date.now(), mijnStap = stap;
+      let foutGehad = false;
+      P.paneel(s.vraag, `<div class="snelbalk"><i></i><span>⚡ snel = bonus</span></div><div class="dkeuzes">${opties.map((o, k) => `<button class="optie" data-k="${k}">${esc(o.fr)}</button>`).join('')}</div><div id="na"></div>`);
       const knoppen = $$('.dkeuzes .optie');
       knoppen.forEach(b => b.onclick = () => {
         const o = opties[+b.dataset.k];
@@ -555,10 +572,20 @@ function speelScene(id) {
           knoppen.forEach(x => x.disabled = true); b.classList.add('goed', 'pop'); piepGoed();
           P.bubbel('ik', o.fr); spreekAls('ik', o.fr); P.reageer('blij'); P.sterErbij(b);
           P.zetCoco(['Goed zo! 🔥', 'Top! 💯', 'Knap gedaan! 😎', 'Helemaal goed! ✨'][Math.floor(Math.random() * 4)]);
+          if (!foutGehad && Date.now() - begin < 8000) { geefXP(5); later(() => P.toast('⚡ Snel! +5 XP'), 700); }
+          const sb = $('.snelbalk'); if (sb) sb.remove();
           $('#na').innerHTML = verderKnop(); bindVerder();
         } else {
-          fouten++; piepFout(); P.misser(); b.disabled = true; b.classList.add('fout', 'schud'); P.reageer('verward');
-          spreek(o.fr); later(() => P.zetCoco(o.uitleg + ' Probeer nog eens!'), 900);
+          foutGehad = true; fouten++; piepFout(); P.misser(); b.disabled = true; b.classList.add('fout', 'schud');
+          const sb = $('.snelbalk'); if (sb) sb.remove();
+          // jij zegt het verkeerde, de ander reageert grappig, dan legt Noor het uit
+          P.bubbel('ik', o.fr);
+          spreekAls('ik', o.fr).then(() => {
+            if (stap !== mijnStap) return;
+            const wie = laatsteSpreker && P.zicht.has(laatsteSpreker) ? laatsteSpreker : null;
+            if (wie) { const r = ['Hein? 🤔', 'Quoi?! 😂', 'Euh... 😅', 'Oh là là! 🙈', 'Pardon?! 😳'][Math.floor(Math.random() * 5)]; P.bubbel(wie, r); P.reageer('verward'); spreekAls(wie, r); }
+            P.zetCoco(o.uitleg + ' Probeer nog eens!');
+          });
         }
       });
     }

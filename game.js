@@ -305,6 +305,13 @@ function vriendHarten() {
   return Array.from({ length: totaal }, (_, k) => k < gedaan ? '❤️' : '🤍').join('');
 }
 
+function schattenTeller() {
+  const ids = Object.keys(SCENES).filter(id => SCENES[id].schatten);
+  const tot = ids.reduce((a, id) => a + SCENES[id].schatten.length, 0);
+  const gev = ids.reduce((a, id) => a + ((S.schatten && S.schatten[id]) || []).length, 0);
+  return `${gev}/${tot}`;
+}
+
 // ---------- hoofdmenu ----------
 function hub() {
   zetIk();
@@ -314,7 +321,7 @@ function hub() {
       <button class="hub-avatar" id="avatar">${kopSVG('ik')}</button>
       <div class="hub-info"><h1>Salut${S.naam ? ', ' + esc(S.naam) : ''}!</h1><div class="klein" style="margin:-4px 0 6px">Jouw avontuur in Frankrijk 🇫🇷</div>
         <div class="lvrij"><span class="lvchip">LVL ${xb.n}</span><span class="xpbalk"><i style="width:${Math.round(xb.f * 100)}%"></i></span><span class="klein">${xb.tekst}</span></div></div>
-      <div class="kop-r"><div class="pil" title="Dagen op rij">🔥 ${streakNu()}</div><button class="rond" id="inst" aria-label="Instellingen">⚙️</button></div>
+      <div class="kop-r"><div class="pil" title="Gevonden schatten">⭐ ${schattenTeller()}</div><div class="pil" title="Dagen op rij">🔥 ${streakNu()}</div><button class="rond" id="inst" aria-label="Instellingen">⚙️</button></div>
     </div>
     <button class="vriendschap" id="vriend">${kopSVG('lea')}<div><b>Je beste vriendin: ${esc(vriend())}</b><span class="harten">${vriendHarten()}</span></div><span class="klein" style="margin-left:auto">✏️ aanpassen</span></button>
     <h3>🎯 Missies met ${esc(vriend())}</h3>

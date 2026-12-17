@@ -84,6 +84,7 @@ function figuur(id) {
     ${p.print === 'streep' ? `<rect x="-52" y="-136" width="104" height="10" fill="#fff" opacity=".7"/><rect x="-52" y="-118" width="104" height="10" fill="#fff" opacity=".7"/>` : ''}
     ${p.print === 'ster' ? `<path d="M0,-150 l7,15 16,2 -12,11 3,16 -14,-8 -14,8 3,-16 -12,-11 16,-2Z" fill="#facc15"/>` : ''}
     ${p.print === 'bliksem' ? `<path d="M6,-152 L-14,-124 L-2,-124 L-8,-104 L14,-134 L2,-134Z" fill="#22d3ee" stroke="#fff" stroke-width="2"/>` : ''}
+    ${p.print === 'strik' ? `<path d="M0,-160 l-16,-9 v18Z M0,-160 l16,-9 v18Z" fill="#1f2340"/><circle cx="0" cy="-160" r="4" fill="#1f2340"/><rect x="-6" y="-150" width="12" height="52" fill="#1f2340" opacity=".85"/>` : ''}
     ${p.print === 'smiley' ? `<circle cx="0" cy="-128" r="17" fill="#facc15"/><circle cx="-6" cy="-132" r="2.5" fill="#1f2340"/><circle cx="6" cy="-132" r="2.5" fill="#1f2340"/><path d="M-8,-124 q8,8 16,0" stroke="#1f2340" stroke-width="2.5" fill="none"/>` : ''}
     <g class="arm l"><path d="M-44,-156 Q-66,-130 -64,-100" stroke="${shirt}" stroke-width="24" fill="none" stroke-linecap="round"/><circle cx="-64" cy="-94" r="12" fill="${huid}"/></g>
     <g class="arm r"><path d="M44,-156 Q66,-130 64,-100" stroke="${shirt}" stroke-width="24" fill="none" stroke-linecap="round"/><circle cx="64" cy="-94" r="12" fill="${huid}"/></g>
@@ -158,6 +159,7 @@ const DEFS = `<defs>
   <radialGradient id="g-gloed"><stop offset="0" stop-color="#fff3c0" stop-opacity=".85"/><stop offset="1" stop-color="#ffd27a" stop-opacity="0"/></radialGradient>
   <linearGradient id="g-straal" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff8dc" stop-opacity=".5"/><stop offset="1" stop-color="#fff8dc" stop-opacity="0"/></linearGradient>
   <radialGradient id="g-vignet" cx=".5" cy=".45" r=".78"><stop offset=".62" stop-color="#3a2410" stop-opacity="0"/><stop offset="1" stop-color="#3a2410" stop-opacity=".3"/></radialGradient>
+  <radialGradient id="g-goud" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff6b0"/><stop offset=".5" stop-color="#facc15"/><stop offset="1" stop-color="#ca8a04"/></radialGradient>
   <linearGradient id="g-auto" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff6b6b"/><stop offset="1" stop-color="#c22e36"/></linearGradient>
 </defs>`;
 

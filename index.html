@@ -361,6 +361,14 @@ h3{text-transform:uppercase;letter-spacing:2px;font-size:.95rem;color:var(--mute
 .draaiplek .vlag,.draaiplek .tik{color:#6b6f8a}
 .draaiplek .woord{font-size:3rem;color:#1f2340}
 .kaart-teller{text-align:center;margin-top:10px;color:#fff;font-weight:800;text-shadow:0 2px 8px rgba(0,0,0,.5)}
+/* schatten en snelheidsbonus */
+.schat{cursor:pointer}
+.schitter{transform-box:fill-box;transform-origin:center;animation:schitter 1.8s ease-in-out infinite}
+@keyframes schitter{0%,100%{transform:scale(1) rotate(0)}50%{transform:scale(1.25) rotate(12deg)}}
+.snelbalk{position:relative;height:8px;border-radius:99px;background:rgba(255,255,255,.18);margin:0 0 10px;overflow:visible}
+.snelbalk i{position:absolute;left:0;top:0;bottom:0;width:100%;border-radius:99px;background:linear-gradient(90deg,#facc15,#fb923c);box-shadow:0 0 10px #facc15;animation:snel 8s linear forwards}
+.snelbalk span{position:absolute;right:0;top:-20px;font-size:.75rem;font-weight:900;color:#facc15;letter-spacing:1px}
+@keyframes snel{to{width:0;opacity:.3}}
 /* hub */
 .am-voorbeeld{position:sticky}
 .am-groep .tekstveld{width:100%;max-width:360px;display:block;margin-bottom:6px}
@@ -479,6 +487,7 @@ h3{text-transform:uppercase;letter-spacing:2px;font-size:.95rem;color:var(--mute
 <script src="woorden.js"></script>
 <script src="tekeningen.js"></script>
 <script src="werelden.js"></script>
+<script src="restaurant.js"></script>
 <script src="game.js"></script>
 <script>
 "use strict";
