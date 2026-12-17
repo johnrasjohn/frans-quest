@@ -361,6 +361,21 @@ h3{text-transform:uppercase;letter-spacing:2px;font-size:.95rem;color:var(--mute
 .draaiplek .vlag,.draaiplek .tik{color:#6b6f8a}
 .draaiplek .woord{font-size:3rem;color:#1f2340}
 .kaart-teller{text-align:center;margin-top:10px;color:#fff;font-weight:800;text-shadow:0 2px 8px rgba(0,0,0,.5)}
+/* vakantie-animaties */
+.obj.verborgen{opacity:0;pointer-events:none}
+.obj[data-obj="herisson"]{transition:opacity .8s}
+.golf{animation:golf 4s ease-in-out infinite alternate}
+@keyframes golf{to{transform:translateX(40px)}}
+.golf2{animation:golf2 3.5s ease-in-out infinite alternate}
+@keyframes golf2{to{transform:translateY(6px)}}
+.zonstralen{animation:draai 30s linear infinite}
+@keyframes draai{to{transform:rotate(360deg)}}
+.meeuw{animation:meeuw 16s linear infinite}
+@keyframes meeuw{0%{transform:translate(-700px,30px)}50%{transform:translate(0,-10px)}100%{transform:translate(700px,20px)}}
+.twinkel{animation:twinkel 2.6s ease-in-out infinite}
+@keyframes twinkel{50%{opacity:.25}}
+.vlam{transform-box:fill-box;transform-origin:50% 100%;animation:vlam .5s ease-in-out infinite alternate}
+@keyframes vlam{to{transform:scale(.85,1.12) skewX(4deg)}}
 /* schatten en snelheidsbonus */
 .schat{cursor:pointer}
 .schitter{transform-box:fill-box;transform-origin:center;animation:schitter 1.8s ease-in-out infinite}
@@ -488,6 +503,7 @@ h3{text-transform:uppercase;letter-spacing:2px;font-size:.95rem;color:var(--mute
 <script src="tekeningen.js"></script>
 <script src="werelden.js"></script>
 <script src="restaurant.js"></script>
+<script src="vakantie.js"></script>
 <script src="game.js"></script>
 <script>
 "use strict";

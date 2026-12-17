@@ -303,6 +303,7 @@ function podium(sid, { titel, boven, onder }) {
     }).join('');
   }
   tekenCast([...zicht]);
+  if (sc.nacht) $('#cast').style.filter = 'brightness(.78) saturate(.85) hue-rotate(-8deg)';
 
   // verborgen schatten: 3 gouden sterren per wereld, tikken = bonus
   const gevonden = () => (S.schatten && S.schatten[sid]) || [];
@@ -524,7 +525,7 @@ function speelScene(id) {
   if (bewaard && bewaard.stap > 0 && bewaard.stap < sc.stappen.length) {
     stap = bewaard.stap; fouten = bewaard.fouten || 0;
     // figuren die al waren opgekomen weer in beeld zetten
-    sc.stappen.slice(0, stap).forEach(s => { if (s.kom) P.zicht.add(s.wie); if (s.toon) P.zicht.add(s.toon); });
+    sc.stappen.slice(0, stap).forEach(s => { if (s.kom) P.zicht.add(s.wie); if (s.toon) P.zicht.add(s.toon); if (s.onthul) { const ot = $(`#svg [data-obj="${s.onthul}"]`); if (ot) ot.classList.remove('verborgen'); } });
     P.tekenCast();
   }
 
@@ -599,6 +600,7 @@ function speelScene(id) {
         if (o === s.doel) {
           zoekModus = null; $('#svg').classList.remove('zoeken'); el.classList.add('gevonden'); piepGoed(); spreek(info.fr);
           if (s.toon) { P.zicht.add(s.toon); P.tekenCast(s.toon); }
+          if (s.onthul) { const ot = $(`#svg [data-obj="${s.onthul}"]`); if (ot) ot.classList.remove('verborgen'); }
           P.reageer('blij'); P.sterErbij(null);
           P.zetCoco(`Goed zo! Dat is <b>${esc(info.fr)}</b>.`);
           $('#na').innerHTML = verderKnop(); bindVerder();
