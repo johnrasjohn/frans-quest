@@ -74,7 +74,9 @@ function avatarMaker(eerste = false, wie = 'ik') {
   const kop = isVriend
     ? (eerste ? `<h1>Ontwerp je beste vriendin ❤️</h1><p class="sub">In Frankrijk krijg je een beste vriendin. Zij neemt je overal mee naartoe. Hoe heet ze en hoe ziet ze eruit?</p>` : kopbalk('❤️ Mijn beste vriendin', `<span class="lvchip">Level ${lv}</span>`))
     : (eerste ? `<h1>Maak je avatar 😎</h1><p class="sub">Zo zie jij eruit in de game. Je kan het later altijd nog veranderen. Met hogere levels speel je coole items vrij.</p>` : kopbalk('👕 Mijn avatar', `<span class="lvchip">Level ${lv}</span>`));
-  app.innerHTML = `<div class="wrap avatarmaker">${kop}
+  // bij de eerste keer: terug naar het vorige scherm (naam aanpassen of je eigen avatar)
+  const terugEerst = eerste ? `<button class="link terug-eerst" id="terugeerst">← ${isVriend ? 'Terug naar mijn avatar' : 'Naam aanpassen'}</button>` : '';
+  app.innerHTML = `<div class="wrap avatarmaker">${terugEerst}${kop}
     <div class="am-raster">
       <div class="am-voorbeeld" id="voorbeeld">${heelSVG(isVriend ? 'lea' : 'ik')}${isVriend ? `<div class="am-naam" id="naamlabel">${esc(vriend())}</div>` : ''}</div>
       <div class="am-opties">
@@ -88,7 +90,8 @@ function avatarMaker(eerste = false, wie = 'ik') {
     </div>
     <div class="rij"><button class="btn wit" id="random">🎲 Random</button><button class="btn groen" id="klaar">${eerste ? (isVriend ? 'Klaar, op naar Frankrijk! 🇫🇷' : 'Volgende →') : 'Opslaan ✓'}</button></div></div>`;
   if (!eerste) bindTerug();
-  const herteken = () => { const y = window.scrollY; avatarMaker(eerste, wie); window.scrollTo(0, y); };
+  if (eerste) $('#terugeerst').onclick = () => { if (isVriend) avatarMaker(true, 'ik'); else { S.gevraagd = false; bewaar(); welkom(); } window.scrollTo(0, 0); };
+  const herteken =() => { const y = window.scrollY; avatarMaker(eerste, wie); window.scrollTo(0, y); };
   if (isVriend) $('#vnaam').oninput = e => {
     const n = e.target.value.replace(/[^\p{L}\s'-]/gu, '').slice(0, 14);
     if (n.trim().length >= 2) { S.vriendNaam = n.trim(); bewaar(); zetVriend(); $('#naamlabel').textContent = vriend(); }

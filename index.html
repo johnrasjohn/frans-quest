@@ -748,7 +748,7 @@ const bindRichting = cb => { $('#richting').onclick = () => { S.richting = S.ric
 function welkom() {
   app.innerHTML = `<div class="wrap"><div class="welkom">
     <div class="logo">🎮🇫🇷</div><h1>Bienvenue! 👋</h1><p class="sub">Frans leren als een game: missies, chats en battles. Hoe heet jij?</p>
-    <input id="naam" class="tekstveld" style="width:100%;margin-top:22px;text-align:center" maxlength="20" placeholder="Typ je naam" autocomplete="off">
+    <input id="naam" class="tekstveld" style="width:100%;margin-top:22px;text-align:center" maxlength="20" placeholder="Typ je naam" autocomplete="off" value="${esc(S.naam || '')}">
     <div class="rij"><button class="btn groen" id="go">Starten 🚀</button></div>
     <button class="link" id="skip">Liever zonder naam</button></div></div>`;
   const klaar = () => { S.naam = $('#naam').value.trim(); S.gevraagd = true; bewaar(); home(); };
