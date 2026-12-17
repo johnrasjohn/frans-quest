@@ -1,0 +1,1004 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2b59c3">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<title>Frans Quest</title>
+<style>
+:root{--blauw:#2b59c3;--blauw-d:#1c3d8f;--rood:#e5484d;--rood-d:#b0282d;--groen:#23a065;--groen-d:#157346;--geel:#ffc83d;--geel-d:#d99a00;--paars:#8b5cf6;--paars-d:#6236c9;--oranje:#f97316;--oranje-d:#c2560c;--bg:#fff8ef;--ink:#1f2340;--muted:#6b6f8a;--lijn:#eadfcd}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{font-family:"Nunito","Segoe UI",system-ui,Roboto,sans-serif;background:var(--bg);color:var(--ink);font-size:18px;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;overscroll-behavior-y:none}
+input{-webkit-user-select:text;user-select:text}
+button{font:inherit;color:inherit;cursor:pointer}
+.wrap{max-width:920px;margin:0 auto;padding:max(20px,env(safe-area-inset-top)) 20px 48px}
+h1{font-size:2.2rem;margin:.1em 0;line-height:1.15}
+h2{font-size:1.45rem;margin:0}
+h3{font-size:1.2rem;margin:28px 0 12px}
+.sub{color:var(--muted);margin:.2em 0 0;font-size:1.1rem}
+.klein{font-weight:600;color:var(--muted);font-size:.95rem}
+.btn{--c:var(--blauw);--d:var(--blauw-d);appearance:none;border:0;border-radius:18px;padding:14px 26px;font-weight:800;font-size:1.2rem;color:#fff;background:var(--c);box-shadow:0 5px 0 var(--d);min-height:62px;transition:transform .08s,box-shadow .08s}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--d)}
+.btn.groen{--c:var(--groen);--d:var(--groen-d)}
+.btn.rood{--c:var(--rood);--d:var(--rood-d)}
+.btn.wit{--c:#fff;--d:#d9cdb8;color:var(--ink);border:2px solid var(--lijn)}
+.btn.breed{min-width:260px}
+.rond{width:56px;height:56px;border-radius:50%;border:2px solid var(--lijn);background:#fff;font-size:1.5rem;display:grid;place-items:center;box-shadow:0 4px 0 #e6dccb;flex:none}
+.rond:active{transform:translateY(3px);box-shadow:0 1px 0 #e6dccb}
+.rij{display:flex;gap:14px;flex-wrap:wrap;margin-top:22px}
+.rij>.btn{flex:1}
+.rij.midden{justify-content:center}
+.rij.midden>.btn{flex:0 1 auto}
+.kop{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+.kop-r{display:flex;gap:10px;align-items:center}
+.pil{background:#fff;border:2px solid var(--lijn);border-radius:999px;padding:10px 16px;font-weight:800;font-size:1.15rem}
+.top{display:flex;align-items:center;gap:14px;margin-bottom:14px}
+.top h2{flex:1}
+.teller{font-weight:800;color:var(--muted);font-size:1.1rem}
+.balk{display:block;height:12px;border-radius:99px;background:#efe5d4;overflow:hidden}
+.balk i{display:block;height:100%;background:linear-gradient(90deg,var(--groen),#5fd39a);border-radius:99px;transition:width .4s}
+/* lessen */
+.lessen{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.les{position:relative;text-align:left;background:#fff;border:3px solid var(--lijn);border-radius:22px;padding:16px 16px 14px;display:flex;flex-direction:column;gap:6px;box-shadow:0 5px 0 #e6dccb;transition:transform .08s}
+.les:active{transform:translateY(3px)}
+.les b{font-size:1.35rem}
+.les .lsub{color:var(--muted);font-size:.95rem;min-height:2.4em}
+.les .aantal{color:var(--muted);font-size:.85rem}
+.les.aan{border-color:var(--blauw);background:#f0f4ff;box-shadow:0 5px 0 #b9c9ef}
+.vink{position:absolute;top:12px;right:12px;width:30px;height:30px;border-radius:50%;border:3px solid var(--lijn);display:grid;place-items:center;font-weight:900;color:#fff}
+.les.aan .vink{background:var(--blauw);border-color:var(--blauw)}
+.sterren{color:#e3d7c3;font-size:1.4rem;letter-spacing:2px}
+.sterren .aan{color:var(--geel);text-shadow:0 2px 0 var(--geel-d)}
+/* tegels */
+.tegels{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.tegel{--c:var(--blauw);--d:var(--blauw-d);border:0;border-radius:24px;padding:20px 18px;min-height:150px;text-align:left;color:#fff;background:var(--c);box-shadow:0 6px 0 var(--d);display:flex;flex-direction:column;justify-content:flex-end;gap:4px;transition:transform .08s,box-shadow .08s}
+.tegel:active{transform:translateY(5px);box-shadow:0 1px 0 var(--d)}
+.tegel .em{font-size:2.6rem;line-height:1;margin-bottom:auto}
+.tegel b{font-size:1.3rem}
+.tegel span{opacity:.9;font-size:.95rem}
+.tegel.groen{--c:var(--groen);--d:var(--groen-d)}
+.tegel.rood{--c:var(--rood);--d:var(--rood-d)}
+.tegel.paars{--c:var(--paars);--d:var(--paars-d)}
+.tegel.oranje{--c:var(--oranje);--d:var(--oranje-d)}
+.tegel.geel{--c:var(--geel);--d:var(--geel-d);color:var(--ink)}
+.chip{border:2px solid var(--lijn);background:#fff;border-radius:999px;padding:10px 18px;font-weight:800;font-size:1rem;box-shadow:0 3px 0 #e6dccb}
+.chip:active{transform:translateY(2px);box-shadow:none}
+/* flitskaart */
+.kaart{perspective:1200px;height:300px;margin:22px 0 0;cursor:pointer}
+.kaart .binnen{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+.kaart.om .binnen{transform:rotateY(180deg)}
+.kant{position:absolute;inset:0;-webkit-backface-visibility:hidden;backface-visibility:hidden;border-radius:28px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:28px;text-align:center;background:#fff;border:3px solid var(--lijn);box-shadow:0 8px 0 #e6dccb}
+.kant.achter{transform:rotateY(180deg);background:#f0f4ff;border-color:#c9d6f5;box-shadow:0 8px 0 #b9c9ef}
+.vlag{position:absolute;top:14px;left:20px;font-size:1rem;font-weight:800;color:var(--muted)}
+.woord{font-size:2.5rem;font-weight:800;line-height:1.2}
+.tik{position:absolute;bottom:14px;color:var(--muted);font-size:.95rem}
+.spreek{width:72px;height:72px;border-radius:50%;border:0;background:var(--geel);box-shadow:0 5px 0 var(--geel-d);font-size:2rem}
+.spreek:active{transform:translateY(4px);box-shadow:0 1px 0 var(--geel-d)}
+.spreek.klein{width:56px;height:56px;font-size:1.5rem;margin-top:12px}
+/* vraag en opties */
+.vraag{position:relative;background:#fff;border:3px solid var(--lijn);border-radius:28px;padding:48px 24px 26px;text-align:center;margin-top:18px;box-shadow:0 6px 0 #e6dccb}
+.opties{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px}
+.optie{border:3px solid var(--lijn);background:#fff;border-radius:20px;padding:18px;min-height:90px;font-weight:800;font-size:1.3rem;box-shadow:0 5px 0 #e6dccb;transition:transform .08s}
+.optie:active{transform:translateY(3px)}
+.optie.goed{background:#dcf7e8;border-color:var(--groen);box-shadow:0 5px 0 var(--groen-d)}
+.optie.fout{background:#fde2e3;border-color:var(--rood);box-shadow:0 5px 0 var(--rood-d)}
+.optie:disabled{cursor:default;color:var(--ink)}
+/* typen */
+.invoer{width:100%;margin-top:18px;font:inherit;font-size:1.8rem;font-weight:800;padding:16px 20px;border-radius:20px;border:3px solid var(--lijn);background:#fff;color:var(--ink);outline:none}
+.invoer:focus{border-color:var(--blauw)}
+.accenten{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.acc{min-width:54px;height:54px;border-radius:14px;border:2px solid var(--lijn);background:#fff;font-size:1.5rem;font-weight:800;box-shadow:0 3px 0 #e6dccb}
+.acc:active{transform:translateY(2px);box-shadow:none}
+.hint{min-height:1.6em;margin-top:14px;text-align:center;font-size:1.6rem;font-weight:800;letter-spacing:3px;color:var(--blauw)}
+.uitslag{margin-top:18px;border-radius:20px;padding:16px 20px;font-size:1.25rem;font-weight:700}
+.uitslag.goed{background:#dcf7e8;border:3px solid var(--groen)}
+.uitslag.bijna{background:#fff1d6;border:3px solid var(--geel-d)}
+.uitslag.fout{background:#fde2e3;border:3px solid var(--rood)}
+.uitslag b{font-size:1.5rem}
+/* memory */
+.mgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:18px}
+.mk{position:relative;aspect-ratio:4/3;border:0;padding:0;background:none;perspective:800px}
+.mk .in{position:absolute;inset:0;transition:transform .35s;transform-style:preserve-3d}
+.mk.open .in,.mk.klaar .in{transform:rotateY(180deg)}
+.mk .z{position:absolute;inset:0;border-radius:18px;-webkit-backface-visibility:hidden;backface-visibility:hidden;display:grid;place-items:center;padding:8px;text-align:center;font-weight:800}
+.mk .rug{background:var(--paars);color:#fff;font-size:2.2rem;box-shadow:0 5px 0 var(--paars-d);background-image:radial-gradient(circle at 30% 30%,rgba(255,255,255,.18) 0 18%,transparent 19%)}
+.mk .vk{transform:rotateY(180deg);background:#fff;border:3px solid var(--lijn);font-size:1.15rem;line-height:1.2}
+.mk .vk.fr{background:#f0f4ff;border-color:#c9d6f5}
+.mk .vk small{position:absolute;top:6px;left:10px;font-size:.8rem;color:var(--muted)}
+.mk.klaar .vk{background:#dcf7e8;border-color:var(--groen)}
+/* koppelen */
+.kolommen{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px}
+.kolom{display:flex;flex-direction:column;gap:12px}
+.kp{border:3px solid var(--lijn);background:#fff;border-radius:18px;padding:14px;min-height:72px;font-weight:800;font-size:1.2rem;box-shadow:0 4px 0 #e6dccb;transition:opacity .3s,transform .3s}
+.kp.fr{background:#f0f4ff;border-color:#c9d6f5}
+.kp.sel{border-color:var(--oranje);background:#fff1e6;transform:scale(1.03)}
+.kp.weg{opacity:0;transform:scale(.8);pointer-events:none}
+.klok{font-weight:900;font-size:1.4rem;font-variant-numeric:tabular-nums}
+.straf{position:fixed;left:50%;top:40%;transform:translateX(-50%);font-size:3rem;font-weight:900;color:var(--rood);animation:straf .9s forwards;pointer-events:none}
+@keyframes straf{to{opacity:0;transform:translate(-50%,-60px)}}
+/* lijst */
+.lijst{display:flex;flex-direction:column;gap:8px}
+.lrij{display:grid;grid-template-columns:1fr 1fr auto auto;align-items:center;gap:12px;text-align:left;background:#fff;border:2px solid var(--lijn);border-radius:16px;padding:12px 16px}
+.lfr{font-weight:800;font-size:1.15rem}
+.lnl{color:var(--muted)}
+.stip{letter-spacing:2px;color:#e3d7c3;font-size:.9rem}
+.stip .aan{color:var(--groen)}
+/* einde */
+.einde{text-align:center;padding-top:60px}
+.grote-sterren{font-size:5.5rem;letter-spacing:10px;margin-bottom:10px}
+.grote-sterren .ster{color:#e3d7c3;display:inline-block}
+.grote-sterren .ster.aan{color:var(--geel);text-shadow:0 5px 0 var(--geel-d);animation:plop .5s both}
+@keyframes plop{0%{transform:scale(0) rotate(-40deg)}70%{transform:scale(1.25)}100%{transform:scale(1)}}
+/* welkom en instellingen */
+.welkom{text-align:center;padding-top:70px;max-width:520px;margin:0 auto}
+.logo{font-size:5rem}
+.veld{display:flex;flex-direction:column;gap:8px;background:#fff;border:2px solid var(--lijn);border-radius:20px;padding:18px;margin-top:14px}
+.veld label{font-weight:800}
+.veld .rij{margin-top:6px}
+.tekstveld{font:inherit;font-size:1.3rem;padding:14px 16px;border-radius:14px;border:3px solid var(--lijn);outline:none}
+.tekstveld:focus{border-color:var(--blauw)}
+.keuze{display:flex;gap:10px;flex-wrap:wrap}
+.keuze .chip.aan{background:var(--blauw);border-color:var(--blauw);color:#fff;box-shadow:0 3px 0 var(--blauw-d)}
+.link{border:0;background:none;color:var(--muted);text-decoration:underline;margin-top:16px;font-size:1rem;padding:10px}
+.melding{background:#fff1d6;border:2px solid var(--geel-d);border-radius:14px;padding:12px 14px;font-size:.95rem}
+/* animaties */
+.schud{animation:schud .4s}
+@keyframes schud{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+.pop{animation:pop .35s}
+@keyframes pop{50%{transform:scale(1.07)}}
+.confetti{position:fixed;top:-20px;width:12px;height:18px;border-radius:3px;pointer-events:none;z-index:9;animation:val linear forwards}
+@keyframes val{to{transform:translateY(110vh) rotate(720deg)}}
+/* werelden */
+.werelden{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.wereld{--c:var(--blauw);--d:var(--blauw-d);border:0;border-radius:26px;padding:18px;min-height:190px;color:#fff;background:var(--c);box-shadow:0 6px 0 var(--d);display:flex;flex-direction:column;gap:4px;text-align:left;transition:transform .08s,box-shadow .08s;background-image:radial-gradient(circle at 85% 15%,rgba(255,255,255,.22) 0 22%,transparent 23%)}
+.wereld:active{transform:translateY(5px);box-shadow:0 1px 0 var(--d)}
+.wereld.groen{--c:var(--groen);--d:var(--groen-d)}
+.wereld.rood{--c:var(--rood);--d:var(--rood-d)}
+.wereld.oranje{--c:var(--oranje);--d:var(--oranje-d)}
+.wereld.dicht{--c:#cfc6b6;--d:#b3a993;color:#fff;filter:saturate(.6)}
+.wereld .wem{font-size:3.2rem;line-height:1;margin-bottom:auto}
+.wereld b{font-size:1.35rem}
+.wereld .wst{margin-top:6px;font-weight:800;background:rgba(0,0,0,.15);border-radius:99px;padding:4px 12px;align-self:flex-start}
+.oefenknop{width:100%;display:flex;align-items:center;gap:16px;text-align:left;background:#fff;border:3px solid var(--lijn);border-radius:22px;padding:16px 20px;box-shadow:0 5px 0 #e6dccb}
+.oefenknop:active{transform:translateY(3px)}
+.oefenknop .wem{font-size:2.6rem}
+.oefenknop b{font-size:1.3rem}
+.oefenknop .pijl{margin-left:auto;font-size:1.8rem;font-weight:900;color:var(--blauw)}
+.scenelijst{display:flex;flex-direction:column;gap:14px;margin-top:18px}
+.scenekaart{text-align:left;background:#fff;border:3px solid var(--lijn);border-radius:22px;padding:16px 20px;box-shadow:0 5px 0 #e6dccb}
+.skop{display:flex;align-items:center;gap:18px}
+.sknoppen{display:flex;gap:12px;margin-top:14px;flex-wrap:wrap}
+.sknoppen .btn{flex:1;min-width:240px}
+.btn:disabled{--c:#2a2650;--d:#17153a;color:#8f8ab8;cursor:default;box-shadow:0 5px 0 var(--d)}
+.btn:disabled:active{transform:none}
+.leerkaart{position:relative;margin-top:20px;background:#fff;border:3px solid var(--lijn);border-radius:28px;padding:56px 24px 30px;text-align:center;box-shadow:0 8px 0 #e6dccb;animation:bubbel .35s cubic-bezier(.2,.8,.3,1.3) both}
+.leerkaart .woord{font-size:3rem}
+.leer-nl{margin-top:14px;font-size:1.4rem;font-weight:700;color:var(--blauw)}
+.scenekaart .nr{width:58px;height:58px;border-radius:50%;background:var(--blauw);color:#fff;display:grid;place-items:center;font-weight:900;font-size:1.5rem;flex:none}
+.scenekaart .stekst{flex:1;display:flex;flex-direction:column}
+.scenekaart .stekst b{font-size:1.35rem}
+.scenekaart .stekst span{color:var(--muted)}
+.scenekaart.dicht{opacity:.55}
+.scenekaart.dicht .nr{background:#cfc6b6}
+/* scène */
+/* beeldvullende wereld */
+.speel{position:fixed;inset:0;overflow:hidden;background:#8fd0ff;z-index:5}
+.speel>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.speel .bubbel{position:fixed;max-width:40vw;padding:10px 22px 12px;border-width:4px;border-radius:24px;box-shadow:0 8px 24px rgba(31,35,64,.25)}
+.speel .bfr{font-size:1.9rem}
+.speel .bnl{font-size:1.25rem}
+.speel .label{position:fixed}
+.glas{background:rgba(255,255,255,.82);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:2px solid rgba(255,255,255,.95);box-shadow:0 6px 20px rgba(31,35,64,.18)}
+.hud-top{position:absolute;top:max(14px,env(safe-area-inset-top));left:16px;right:16px;display:flex;gap:12px;align-items:center;z-index:6;pointer-events:none}
+.hud-top>*{pointer-events:auto}
+.hud-top .rond{border:2px solid rgba(255,255,255,.95);box-shadow:0 6px 20px rgba(31,35,64,.18)}
+.titelchip{flex:1;max-width:560px;display:flex;align-items:center;gap:14px;border-radius:999px;padding:10px 20px}
+.titelchip b{white-space:nowrap;font-size:1.15rem}
+.titelchip .sbalk{flex:1}
+.sterpot{margin-left:auto;border-radius:999px;padding:10px 18px;font-size:1.3rem;font-weight:900}
+.sterpot.pop{animation:pop .4s}
+.hud-onder{position:absolute;left:0;right:0;bottom:0;z-index:6;padding:60px max(20px,calc(50vw - 480px)) max(18px,env(safe-area-inset-bottom));background:linear-gradient(rgba(20,14,40,0),rgba(20,14,40,.5) 45%,rgba(20,14,40,.62))}
+.hud-onder:empty{display:none}
+.hud-onder .rij{margin-top:14px}
+.hud-onder .coco-tekst{border-color:rgba(255,255,255,.95);box-shadow:0 6px 18px rgba(0,0,0,.18)}
+.hud-onder .coco-tekst::before{border-right-color:#fff}
+.hud-onder .optie{box-shadow:0 6px 0 #d9cdb8,0 10px 24px rgba(0,0,0,.18);font-size:1.35rem}
+.dkeuzes.vier{grid-template-columns:repeat(2,1fr)}
+.hud-onder .zinvak{background:rgba(255,253,248,.92)}
+.intro{position:absolute;inset:0;z-index:9;display:grid;place-items:center;background:radial-gradient(circle,rgba(20,14,40,.75),rgba(20,14,40,.95));animation:intro 1.9s ease-in forwards;pointer-events:none}
+.intro div{text-align:center;color:#fff;animation:introtekst 1.9s ease-out forwards}
+.intro span{display:block;font-weight:800;letter-spacing:3px;text-transform:uppercase;opacity:.8}
+.intro b{display:block;font-size:3.4rem;line-height:1.1;margin:8px 0}
+.intro i{font-style:normal;font-size:1.4rem;opacity:.85}
+@keyframes intro{0%,62%{opacity:1}100%{opacity:0;visibility:hidden}}
+@keyframes introtekst{0%{transform:scale(.7);opacity:0}25%{transform:scale(1);opacity:1}70%{transform:scale(1.04);opacity:1}100%{transform:scale(1.2);opacity:0}}
+.fig.blij .adem{animation:spring .5s cubic-bezier(.3,1.5,.5,1) 2}
+@keyframes spring{0%,100%{transform:translateY(0)}45%{transform:translateY(-40px) scale(1.04,.96)}}
+.fig.verward .kop{animation:schudkop .45s ease-in-out 2}
+@keyframes schudkop{0%,100%{transform:rotate(0)}25%{transform:rotate(-9deg)}75%{transform:rotate(9deg)}}
+.spetter{position:fixed;z-index:20;font-size:1.8rem;pointer-events:none;transform:translate(-50%,-50%);animation:spetter 1s ease-out forwards}
+@keyframes spetter{to{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(.4);opacity:0}}
+.vliegster{position:fixed;z-index:20;font-size:2.4rem;pointer-events:none;transform:translate(-50%,-50%);animation:vlieg .75s cubic-bezier(.5,-.3,.7,1) forwards}
+@keyframes vlieg{to{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(.6)}}
+.toast{position:absolute;top:22%;left:50%;transform:translateX(-50%);z-index:8;background:linear-gradient(135deg,#ff8a3d,#e5484d);color:#fff;font-weight:900;font-size:2rem;padding:12px 30px;border-radius:999px;box-shadow:0 10px 30px rgba(229,72,77,.4);animation:toast 1.8s ease-out forwards;pointer-events:none}
+@keyframes toast{0%{transform:translateX(-50%) scale(.3);opacity:0}15%{transform:translateX(-50%) scale(1.1);opacity:1}25%{transform:translateX(-50%) scale(1)}80%{opacity:1}100%{opacity:0;transform:translateX(-50%) translateY(-30px)}}
+.feest{position:absolute;inset:0;z-index:8;display:grid;place-items:center;background:rgba(20,14,40,.35);animation:fadein .4s both}
+@keyframes fadein{from{opacity:0}}
+.feestkaart{border-radius:32px;padding:30px 40px;text-align:center;max-width:620px;animation:bubbel .45s cubic-bezier(.2,.8,.3,1.3) both}
+.feestkaart .grote-sterren{font-size:4.5rem}
+.speel-top{display:flex;align-items:center;gap:14px;margin-bottom:10px}
+.speel-top h2{white-space:nowrap}
+.sbalk{flex:1}
+.podium{position:relative;width:100%;max-width:calc(50vh * 1000 / 560);margin:0 auto;aspect-ratio:1000/560;border-radius:24px;overflow:hidden;border:4px solid #fff;box-shadow:0 8px 24px rgba(31,35,64,.15)}
+.podium svg{display:block;width:100%;height:100%}
+.obj{cursor:pointer}
+.obj:active{filter:brightness(1.08)}
+.zoeken .obj{animation:glim 1.6s ease-in-out infinite}
+@keyframes glim{50%{filter:brightness(1.12) drop-shadow(0 0 6px #fff)}}
+.obj.wijs{animation:wijs .8s ease-in-out infinite}
+@keyframes wijs{50%{filter:brightness(1.25) drop-shadow(0 0 14px #ffd54a)}}
+.obj.gevonden{filter:drop-shadow(0 0 12px #23a065) brightness(1.08)}
+.fig{cursor:pointer}
+#wereld{transition:transform .9s cubic-bezier(.4,0,.2,1)}
+.fig .adem{animation:adem 3.4s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes adem{50%{transform:scale(1.015,1.025)}}
+.fig .kop{animation:kop 5.2s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 85%}
+@keyframes kop{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg)}}
+.fig:nth-child(2) .adem,.fig:nth-child(2) .kop{animation-delay:-2.1s}
+.oog-dicht{opacity:0}
+.oog-open{animation:ogen 5.5s infinite}
+.oog-dicht{animation:ogend 5.5s infinite}
+.fig:nth-child(2) .oog-open,.fig:nth-child(2) .oog-dicht{animation-delay:-2.7s}
+@keyframes ogen{0%,92%,96%,100%{opacity:1}93%,95%{opacity:0}}
+@keyframes ogend{0%,92%,96%,100%{opacity:0}93%,95%{opacity:1}}
+.mond-open{opacity:0}
+.praat .mond-open{animation:praten .34s steps(1) infinite}
+@keyframes praten{0%{opacity:1}50%{opacity:0}}
+.arm{transform-box:fill-box;transform-origin:50% 6%}
+.zwaai .arm.r{animation:zwaai 1.6s ease-in-out}
+@keyframes zwaai{0%,100%{transform:rotate(0)}20%,60%{transform:rotate(-140deg)}40%,80%{transform:rotate(-170deg)}}
+.vonk{transform-box:fill-box;transform-origin:center;animation:vonk var(--t) ease-in-out var(--d) infinite}
+@keyframes vonk{0%,100%{opacity:0;transform:translateY(0) scale(.5)}50%{opacity:1;transform:translateY(-34px) scale(1)}}
+.straal{animation:straal 7s ease-in-out infinite}
+@keyframes straal{50%{opacity:.2}}
+.gloei{animation:gloei 3.2s ease-in-out infinite}
+@keyframes gloei{50%{opacity:.6}}
+.vlagdoek{transform-box:fill-box;transform-origin:0 50%;animation:wapper 2.4s ease-in-out infinite}
+@keyframes wapper{50%{transform:skewY(5deg) scaleX(.95)}}
+.coco .oog-open,.coco .oog-dicht{animation-duration:4.2s}
+.wthumb{display:block;margin:-10px -10px 10px;height:120px;border-radius:18px;overflow:hidden;background:rgba(255,255,255,.2)}
+.wthumb svg{width:100%;height:100%;display:block}
+.wthumb.leeg{display:grid;place-items:center;font-size:3.6rem;background:linear-gradient(160deg,rgba(255,255,255,.35),rgba(255,255,255,.08))}
+.kom{animation:kom .8s cubic-bezier(.2,.8,.3,1.2) both}
+@keyframes kom{from{transform:translateX(var(--van));opacity:0}}
+.wolk>g{animation:drijf 14s ease-in-out infinite alternate}
+@keyframes drijf{to{transform:translateX(40px)}}
+.bubbel{position:absolute;transform:translate(-50%,-100%);background:#fff;border:3px solid var(--ink);border-radius:20px;padding:8px 16px 10px;max-width:46%;text-align:center;box-shadow:0 4px 0 rgba(31,35,64,.2);animation:bubbel .3s cubic-bezier(.2,.8,.3,1.3) both;z-index:2}
+.bubbel::after{content:"";position:absolute;left:50%;bottom:-14px;margin-left:-10px;border:12px solid transparent;border-top-color:var(--ink);border-bottom:0}
+.bubbel.jij{transform:none;background:#fff1e6;border-color:var(--oranje)}
+.bubbel.jij::after{left:auto;right:30px;border-top-color:var(--oranje)}
+@keyframes bubbel{from{opacity:0;scale:.6}}
+.bnaam{display:block;font-size:.8rem;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:1px}
+.bfr{display:block;font-size:1.45rem;font-weight:800;line-height:1.2}
+.bnl[hidden]{display:none}
+.bnl{display:block;color:var(--blauw);font-weight:700;margin-top:4px}
+.label{position:absolute;transform:translate(-50%,-115%);background:var(--ink);color:#fff;border-radius:14px;padding:6px 14px;text-align:center;pointer-events:none;animation:bubbel .25s both;z-index:3}
+.label b{display:block;font-size:1.3rem}
+.label span{font-size:.85rem;opacity:.8}
+.paneel{max-width:900px;margin:16px auto 0}
+.coco-rij{display:flex;align-items:center;gap:14px}
+.coco-rij .verteller{flex:1;text-align:left}
+.gids{display:flex;flex-direction:column;align-items:center;gap:4px;flex:none}
+.gidsnaam{font-size:.75rem;font-weight:900;letter-spacing:1px;color:#0b0a1c;background:#22d3ee;border-radius:99px;padding:1px 10px;box-shadow:0 0 12px rgba(34,211,238,.6)}
+.verteller{background:rgba(16,14,36,.86);color:#fff;border:2px solid rgba(255,255,255,.18);border-radius:22px;padding:16px 24px;font-size:1.35rem;font-weight:700;line-height:1.45;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.35);animation:bubbel .35s both}
+.coco{width:78px;height:78px;flex:none}
+.coco svg{width:100%;height:100%}
+.coco.praat svg{animation:cocop .3s ease-in-out infinite alternate}
+@keyframes cocop{to{transform:rotate(-4deg) scale(1.04)}}
+.coco-tekst{position:relative;flex:1;background:#fff;border:3px solid var(--lijn);border-radius:20px;padding:14px 18px;font-size:1.2rem;font-weight:700;line-height:1.35}
+.coco-tekst::before{content:"";position:absolute;left:-14px;top:50%;margin-top:-10px;border:10px solid transparent;border-right-color:var(--lijn);border-left:0}
+.dkeuzes{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
+.dkeuzes .optie{min-height:76px;font-size:1.25rem}
+.zinvak{min-height:74px;margin-top:14px;border:3px dashed #cdbfa6;border-radius:20px;padding:10px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:#fffdf8}
+.zinvak.goed{border:3px solid var(--groen);background:#dcf7e8}
+.zinvak .leeg{color:var(--muted);padding-left:8px}
+.blokken{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px;justify-content:center}
+.blok{border:3px solid #c9d6f5;background:#f0f4ff;border-radius:14px;padding:10px 18px;font-weight:800;font-size:1.35rem;box-shadow:0 4px 0 #b9c9ef}
+.blok:active{transform:translateY(3px);box-shadow:none}
+.blok.in{background:#fff1e6;border-color:var(--oranje);box-shadow:0 4px 0 #f3c39b}
+.blok:disabled{opacity:.25;box-shadow:none}
+@media (max-width:900px){.werelden{grid-template-columns:1fr 1fr}}
+@media (max-width:700px){
+  .dkeuzes{grid-template-columns:1fr}
+  .bfr{font-size:1.1rem}
+  .lessen,.tegels{grid-template-columns:1fr 1fr}
+  .woord{font-size:2rem}
+  .opties{grid-template-columns:1fr}
+  .mgrid{grid-template-columns:repeat(3,1fr)}
+  .mk .vk{font-size:1rem}
+  .lrij{grid-template-columns:1fr auto auto}
+  .lnl{grid-column:1;grid-row:2}
+}
+/* ===================== game-thema: donker + neon ===================== */
+:root{--blauw:#7c5cff;--blauw-d:#5638d6;--groen:#22c55e;--groen-d:#15803d;--rood:#f43f5e;--rood-d:#be123c;--geel:#facc15;--geel-d:#ca8a04;--paars:#a855f7;--paars-d:#7e22ce;--oranje:#fb923c;--oranje-d:#c2410c;--bg:#100e24;--ink:#f4f2ff;--muted:#a7a3c9;--lijn:#2e2a55;--kaart:#1c1940;--kaart2:#252150}
+body{background:radial-gradient(1200px 600px at 10% -10%,#2a1f6b 0,transparent 60%),radial-gradient(900px 500px at 110% 10%,#4a1d5e 0,transparent 55%),var(--bg);background-attachment:fixed;color:var(--ink)}
+h3{text-transform:uppercase;letter-spacing:2px;font-size:.95rem;color:var(--muted)}
+.btn{box-shadow:0 5px 0 var(--d),0 0 22px color-mix(in srgb,var(--c) 35%,transparent)}
+.btn.wit{--c:var(--kaart2);--d:#0c0a22;color:var(--ink);border-color:var(--lijn)}
+.rond,.pil,.chip{background:var(--kaart);border-color:var(--lijn);color:var(--ink);box-shadow:0 4px 0 #0a0820}
+.les,.oefenknop,.scenekaart,.kant,.vraag,.optie,.invoer,.acc,.lrij,.veld,.leerkaart,.kp,.mk .vk,.tekstveld{background:var(--kaart);border-color:var(--lijn);color:var(--ink);box-shadow:0 5px 0 #0a0820}
+.les.aan{background:#2a2266;border-color:var(--blauw);box-shadow:0 5px 0 #3a2a9a}
+.kant.achter,.kp.fr,.mk .vk.fr{background:#231d5c;border-color:#3a2f8a}
+.optie.goed{background:#123d2a;border-color:var(--groen)}
+.optie.fout{background:#46121f;border-color:var(--rood)}
+.uitslag.goed{background:#123d2a}.uitslag.bijna{background:#3d300f}.uitslag.fout{background:#46121f}
+.balk{background:#2a2650}
+.sterren,.stip{color:#3a3566}
+.kp.sel{background:#4a2a10}
+.mk.klaar .vk{background:#123d2a}
+.melding{background:#3d300f;color:var(--ink)}
+.scenekaart .nr{background:linear-gradient(135deg,var(--blauw),#f43f9e)}
+.missienr{display:block;font-weight:900;letter-spacing:2px;color:#22d3ee;font-size:.75rem}
+.wereld{box-shadow:0 6px 0 var(--d),0 0 30px color-mix(in srgb,var(--c) 30%,transparent)}
+.wereld.blauw{--c:#5b3fd6;--d:#3a2596}.wereld.groen{--c:#0f9f6e;--d:#0a6b4a}
+.wereld.dicht{--c:#221f48;--d:#15132f;color:var(--muted);filter:none;box-shadow:0 6px 0 var(--d)}
+.bubbel,.coco-tekst,.blok{color:#1f2340}
+.bnaam{color:#6b6f8a}
+.label{background:#1f2340}
+.speel .glas{background:rgba(16,14,36,.72);border-color:rgba(255,255,255,.18);color:#fff}
+.speel .hud-top .rond{background:rgba(16,14,36,.72);color:#fff;border-color:rgba(255,255,255,.18)}
+.feestkaart{color:#fff}.feestkaart .sub{color:#d8d4f5}
+.coco{border-radius:50%;background:radial-gradient(circle at 50% 30%,#3a2f8a,#1c1940);border:3px solid #fff;overflow:hidden}
+/* draaikaartjes in de wereld */
+.draaiplek{position:absolute;left:50%;top:12%;transform:translateX(-50%);width:min(620px,86vw);z-index:7;animation:bubbel .35s cubic-bezier(.2,.8,.3,1.3) both}
+.draaiplek .kaart{height:min(300px,38vh);margin:0}
+.draaiplek .kant{background:rgba(255,255,255,.96);border-color:#fff;color:#1f2340;box-shadow:0 14px 40px rgba(0,0,0,.35)}
+.draaiplek .kant.achter{background:linear-gradient(160deg,#efe9ff,#dcd3ff);border-color:#fff}
+.draaiplek .vlag,.draaiplek .tik{color:#6b6f8a}
+.draaiplek .woord{font-size:3rem;color:#1f2340}
+.kaart-teller{text-align:center;margin-top:10px;color:#fff;font-weight:800;text-shadow:0 2px 8px rgba(0,0,0,.5)}
+/* hub */
+.am-voorbeeld{position:sticky}
+.am-groep .tekstveld{width:100%;max-width:360px;display:block;margin-bottom:6px}
+.am-groep>.klein{display:block}
+.am-naam{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);background:linear-gradient(135deg,#f43f9e,#7c5cff);color:#fff;font-weight:900;border-radius:99px;padding:6px 18px;font-size:1.2rem;box-shadow:0 0 18px rgba(244,63,158,.5)}
+.vriendschap{width:100%;text-align:left;color:var(--ink);display:flex;align-items:center;gap:14px;margin-top:18px;background:linear-gradient(135deg,rgba(244,63,158,.18),rgba(124,92,255,.18));border:2px solid rgba(244,63,158,.35);border-radius:20px;padding:10px 18px}
+.vriendschap .kopje{width:58px;height:58px;border-radius:50%;background:#2a2650;flex:none}
+.vriendschap b{display:block}
+.harten{letter-spacing:3px;font-size:1.1rem}
+.hub-kop{display:flex;align-items:center;gap:18px}
+.hub-avatar{width:96px;height:96px;border-radius:50%;border:3px solid var(--blauw);background:radial-gradient(circle at 50% 30%,#3a2f8a,#1c1940);padding:0;overflow:hidden;box-shadow:0 0 24px rgba(124,92,255,.55);flex:none}
+.kopje{display:block}
+.hub-avatar .kopje{width:100%;height:100%}
+.hub-info{flex:1}.hub-info h1{margin:0 0 6px}
+.lvrij{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.lvchip{background:linear-gradient(135deg,#f43f9e,#7c5cff);color:#fff;font-weight:900;border-radius:999px;padding:4px 12px;font-size:.9rem;letter-spacing:1px}
+.xpbalk{flex:1;max-width:320px;min-width:120px;height:14px;border-radius:99px;background:#2a2650;overflow:hidden}
+.xpbalk i{display:block;height:100%;background:linear-gradient(90deg,#22d3ee,#a3e635);box-shadow:0 0 12px #22d3ee}
+.hub-tegels{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:26px}
+.hubtegel{position:relative;border:0;border-radius:22px;padding:18px;min-height:150px;text-align:left;color:#fff;display:flex;flex-direction:column;justify-content:flex-end;gap:4px;box-shadow:0 6px 0 rgba(0,0,0,.4);transition:transform .08s}
+.hubtegel:active{transform:translateY(4px)}
+.hubtegel.chat{background:linear-gradient(135deg,#06b6d4,#3b82f6)}
+.hubtegel.battle{background:linear-gradient(135deg,#f43f5e,#fb923c)}
+.hubtegel.avatar{background:linear-gradient(135deg,#a855f7,#ec4899)}
+.hubtegel.oefen{background:linear-gradient(135deg,#334155,#1e293b)}
+.hubtegel .ht-em{font-size:2.4rem;margin-bottom:auto}
+.hubtegel b{font-size:1.3rem}
+.hubtegel span{opacity:.92;font-size:.95rem}
+.badge{background:#f43f5e;color:#fff;font-weight:900;border-radius:99px;min-width:26px;height:26px;display:grid;place-items:center;font-size:.9rem;padding:0 8px}
+.badge.groot{position:absolute;top:12px;right:12px;min-width:32px;height:32px;font-size:1.1rem;box-shadow:0 0 16px #f43f5e;animation:pop 1.2s infinite;opacity:1}
+/* avatar maken */
+.am-raster{display:grid;grid-template-columns:320px 1fr;gap:24px;margin-top:16px;align-items:start}
+.am-voorbeeld{position:sticky;top:20px;background:radial-gradient(circle at 50% 35%,#3a2f8a,#1c1940 70%);border:2px solid var(--lijn);border-radius:28px;height:440px;display:grid;place-items:center;box-shadow:0 0 40px rgba(124,92,255,.35)}
+.am-voorbeeld .heel{width:100%;height:100%}
+.am-groep{margin-bottom:14px}
+.am-groep b{display:block;margin-bottom:8px;color:var(--muted);text-transform:uppercase;letter-spacing:1.5px;font-size:.85rem}
+.am-keuzes{display:flex;flex-wrap:wrap;gap:10px}
+.am-kleur{width:48px;height:48px;border-radius:50%;border:3px solid var(--lijn);background:var(--k);position:relative;font-size:.9rem;display:grid;place-items:center;padding:0}
+.am-kleur.aan{border-color:#fff;box-shadow:0 0 0 3px var(--blauw),0 0 16px var(--blauw)}
+.am-kleur.dicht{filter:grayscale(.6) brightness(.55)}
+.am-kleur small{position:absolute;bottom:-5px;right:-5px;background:#f43f9e;color:#fff;border-radius:99px;font-size:.7rem;padding:1px 5px;font-weight:900}
+.am-tekst.aan{background:var(--blauw);border-color:var(--blauw);color:#fff}
+.am-tekst.dicht{opacity:.5}
+/* telefoon en chats */
+.telefoon{max-width:460px;margin:16px auto 0;height:calc(100vh - 150px);min-height:520px;background:#0b0a1c;border:10px solid #2a2650;border-radius:44px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 0 60px rgba(124,92,255,.3)}
+.tel-kop{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;background:#16143a;border-bottom:1px solid #2a2650}
+.tel-kop.chat{justify-content:flex-start}
+.tel-kop .kopje,.tel-kop .duo{width:46px;height:46px}
+.tel-kop>.kopje{border-radius:50%;background:#2a2650}
+.tel-tekst{display:flex;flex-direction:column;text-align:left;flex:1;min-width:0}
+.tel-tekst span{color:var(--muted);font-size:.9rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tel-lijst{overflow:auto}
+.tel-rij{display:flex;align-items:center;gap:14px;width:100%;padding:14px 18px;background:none;border:0;border-bottom:1px solid #1e1b44;color:var(--ink)}
+.tel-rij>.kopje{width:56px;height:56px;border-radius:50%;background:#2a2650;flex:none}
+.duo{position:relative;width:56px;height:56px;flex:none;display:block}
+.duo .kopje{position:absolute;width:70%;height:70%;border-radius:50%;background:#2a2650}
+.duo .kopje:first-child{top:0;left:0}
+.duo .kopje:last-child{bottom:0;right:0;border:2px solid #0b0a1c}
+.tel-rij.dicht{opacity:.45}
+.vinkje{color:#22d3ee;font-weight:900}
+.tel-berichten{flex:1;overflow:auto;padding:16px;display:flex;flex-direction:column;gap:10px;background:radial-gradient(circle at 20% 0,#1b1650,transparent 60%)}
+.msg{max-width:82%;padding:10px 14px;border-radius:20px;font-size:1.15rem;line-height:1.3;animation:bubbel .25s both;position:relative}
+.msg.in{align-self:flex-start;background:#25214f;border-bottom-left-radius:6px}
+.msg.uit{align-self:flex-end;background:linear-gradient(135deg,#7c5cff,#a855f7);color:#fff;border-bottom-right-radius:6px}
+.msg-naam{display:block;font-size:.75rem;font-weight:900;color:#22d3ee}
+.msg-fr{display:block;font-weight:700}
+.msg-nl[hidden]{display:none}
+.msg-nl{display:block;color:#a3e635;font-size:.95rem;margin-top:4px}
+.msg-knoppen{display:flex;gap:6px;margin-top:6px}
+.msg-k{background:#34306a;border:0;border-radius:99px;padding:3px 10px;font-size:.9rem;color:#fff}
+.msg-tijd{display:block;text-align:right;font-size:.7rem;opacity:.7}
+.msg.sys{align-self:center;background:#1e1b44;color:var(--muted);font-size:.95rem;border-radius:12px;text-align:center}
+.puntjes{display:flex;gap:5px;padding:6px 2px}
+.puntjes i{width:9px;height:9px;border-radius:50%;background:#a7a3c9;animation:punt 1s infinite}
+.puntjes i:nth-child(2){animation-delay:.15s}.puntjes i:nth-child(3){animation-delay:.3s}
+@keyframes punt{0%,60%,100%{transform:translateY(0);opacity:.5}30%{transform:translateY(-6px);opacity:1}}
+.tel-antwoord{padding:12px;background:#16143a;border-top:1px solid #2a2650;display:flex;flex-direction:column;gap:8px}
+.tel-antwoord:empty{display:none}
+.tel-hint{color:var(--muted);font-size:.8rem;text-transform:uppercase;letter-spacing:1px}
+.snel{border:2px solid #7c5cff;background:#1c1940;color:#fff;border-radius:18px;padding:12px 16px;font-weight:800;font-size:1.1rem;text-align:left}
+.snel:active{background:#7c5cff}
+/* battle */
+.battle-start .arena-intro{text-align:center;padding-top:30px}
+.bliksem{font-size:5rem;filter:drop-shadow(0 0 20px #facc15)}
+.record{display:inline-block;margin-top:10px;background:var(--kaart);border:2px solid var(--lijn);border-radius:99px;padding:8px 18px;font-weight:800}
+.btn.groot{font-size:1.6rem;padding:18px 60px;letter-spacing:3px}
+.aftel{font-size:9rem;font-weight:900;color:#facc15;text-shadow:0 0 40px #facc15;animation:pop .6s}
+.arena{position:fixed;inset:0;z-index:5;background:radial-gradient(circle at 50% 30%,#2a1f6b,#0b0a1c 70%);display:flex;flex-direction:column;padding:max(16px,env(safe-area-inset-top)) 24px 24px}
+.arena-top{display:flex;align-items:center;gap:16px}
+.tijdbalk{flex:1;height:18px;border-radius:99px;background:#1e1b44;overflow:hidden}
+.tijdbalk i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#22d3ee,#a3e635);box-shadow:0 0 14px #22d3ee;transition:width .1s linear}
+.tijdbalk i.laag{background:linear-gradient(90deg,#f43f5e,#fb923c);box-shadow:0 0 14px #f43f5e}
+.score{font-size:2.4rem;font-weight:900;min-width:110px;text-align:right;color:#facc15;text-shadow:0 0 16px rgba(250,204,21,.6)}
+.combo{align-self:center;margin-top:10px;font-size:2rem;font-weight:900;color:#a7a3c9;transition:all .2s}
+.combo.c2{color:#22d3ee}.combo.c3{color:#a3e635;font-size:2.4rem}.combo.c4{color:#facc15;font-size:2.8rem}.combo.c5{color:#f43f5e;font-size:3.2rem;text-shadow:0 0 20px #f43f5e}
+.arena-vraag{text-align:center;margin:14px 0 24px}
+.arena-vraag span{display:block;color:var(--muted);font-weight:800;letter-spacing:2px}
+.arena-vraag b{font-size:3.2rem}
+.arena-opties{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:900px;width:100%;margin:0 auto}
+.neon{border:3px solid #7c5cff;background:rgba(124,92,255,.12);color:#fff;border-radius:22px;min-height:100px;font-size:1.5rem;font-weight:800;box-shadow:0 0 18px rgba(124,92,255,.35);transition:transform .08s}
+.neon:active{transform:scale(.97)}
+.neon.goed{border-color:#22c55e;background:rgba(34,197,94,.25);box-shadow:0 0 30px #22c55e}
+.neon.fout{border-color:#f43f5e;background:rgba(244,63,94,.25);box-shadow:0 0 30px #f43f5e}
+.eindscore{font-size:6rem;font-weight:900;color:#facc15;text-shadow:0 0 30px rgba(250,204,21,.6)}
+/* level up */
+.levelup{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:rgba(8,6,24,.75);animation:fadein .3s}
+.lu-kaart{text-align:center;background:linear-gradient(160deg,#2a1f6b,#4a1d5e);border:3px solid #a855f7;border-radius:32px;padding:30px 50px;box-shadow:0 0 60px #a855f7;animation:bubbel .5s cubic-bezier(.2,.8,.3,1.3) both;color:#fff}
+.lu-klein{letter-spacing:6px;font-weight:900;color:#22d3ee}
+.lu-nr{font-size:7rem;font-weight:900;line-height:1;background:linear-gradient(180deg,#facc15,#fb923c);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lu-items{margin:10px 0 18px;color:#e9e5ff}
+@media (max-width:800px){.am-raster{grid-template-columns:1fr}.am-voorbeeld{position:relative;height:320px}.hub-tegels{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script src="woorden.js"></script>
+<script src="tekeningen.js"></script>
+<script src="werelden.js"></script>
+<script src="game.js"></script>
+<script>
+"use strict";
+// ---------- basis ----------
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const app = $('#app');
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const schud = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+
+const WOORDEN = [];
+LESSEN.forEach(l => l.woorden.forEach((w, i) => WOORDEN.push({ ...w, id: l.nr + '-' + i, les: l.nr })));
+
+// ---------- opslag ----------
+const OPSLAG = 'mon-francais-v1';
+const standaard = () => ({ naam: '', gevraagd: false, lessen: LESSEN.map(l => l.nr), p: {}, tempo: 0.85, geluid: true, richting: 'fr', streak: 0, laatsteDag: null, records: {}, scenes: {}, noorStem: true, muziek: true, xp: 0 });
+let S = (() => { try { const s = JSON.parse(localStorage.getItem(OPSLAG)); if (s) return Object.assign(standaard(), s); } catch (e) {} return standaard(); })();
+// eenmalig: Nederlandse voorleesstem uit (die werd steeds onderbroken door de Franse zinnen)
+if (!S.v5) { S.v5 = true; }
+if (!S.v6) { S.noorStem = true; S.v6 = true; }   // Noor leest voor met een eigen (vrouwen)stem
+S.lessen = S.lessen.filter(n => LESSEN.some(l => l.nr === n));
+if (!S.lessen.length) S.lessen = LESSEN.map(l => l.nr);
+const bewaar = () => localStorage.setItem(OPSLAG, JSON.stringify(S));
+if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
+
+// ---------- dagen op rij ----------
+const dag = (d = new Date()) => d.toLocaleDateString('sv');
+const gisteren = () => { const d = new Date(); d.setDate(d.getDate() - 1); return dag(d); };
+function registreerDag() {
+  const vandaag = dag();
+  if (S.laatsteDag === vandaag) return;
+  S.streak = S.laatsteDag === gisteren() ? S.streak + 1 : 1;
+  S.laatsteDag = vandaag; bewaar();
+}
+const streakNu = () => (S.laatsteDag === dag() || S.laatsteDag === gisteren()) ? S.streak : 0;
+
+// ---------- voortgang ----------
+const pool = () => WOORDEN.filter(w => S.lessen.includes(w.les));
+const lvl = w => (S.p[w.id] && S.p[w.id].l) || 0;
+function markeer(w, goed, half) {
+  const p = S.p[w.id] || (S.p[w.id] = { l: 0, g: 0, f: 0 });
+  if (goed) { p.g++; if (!half) { p.l = Math.min(5, p.l + 1); geefXP(5); } }
+  else { p.f++; p.l = Math.max(0, p.l - 2); }
+  bewaar();
+}
+// gewogen trekking: onbekende en vaak foute woorden komen vaker
+function kies(n, lijst = pool()) {
+  return lijst.map(w => {
+    const p = S.p[w.id]; const gewicht = 6 - lvl(w) + (p && p.f > p.g ? 2 : 0);
+    return { w, k: Math.pow(Math.random(), 1 / gewicht) };
+  }).sort((a, b) => b.k - a.k).slice(0, n).map(x => x.w);
+}
+function lesSterren(nr) {
+  const ws = WOORDEN.filter(w => w.les === nr);
+  const m = ws.reduce((a, w) => a + Math.min(lvl(w), 4) / 4, 0) / ws.length;
+  return { m, s: m >= 0.95 ? 3 : m >= 0.6 ? 2 : m >= 0.25 ? 1 : 0 };
+}
+const sterHtml = n => [0, 1, 2].map(k => `<span class="${k < n ? 'aan' : ''}">★</span>`).join('');
+const stippen = n => [0, 1, 2, 3, 4].map(k => `<span class="${k < n ? 'aan' : ''}">●</span>`).join('');
+const isZin = w => w.fr.trim().split(/\s+/).length >= 3 || /[.?]$/.test(w.fr);
+
+// ---------- stemmen ----------
+// Natuurlijke stemmen (Edge: "Online (Natural)") klinken het levendigst; daarna stemmen op het apparaat zelf.
+const isMooi = v => !!v && /natural|neural/i.test(v.name);
+let frStem = null, frStemmen = [], nlStem = null;
+function laadStemmen() {
+  if (!('speechSynthesis' in window)) return;
+  const v = speechSynthesis.getVoices();
+  frStemmen = v.filter(x => /^fr/i.test(x.lang));
+  frStem = frStemmen.find(x => x.name === S.stemNaam)
+    || frStemmen.find(x => isMooi(x) && /^fr[-_]FR/i.test(x.lang) && /Denise|Vivienne/i.test(x.name))
+    || frStemmen.find(x => isMooi(x) && /^fr[-_]FR/i.test(x.lang))
+    || frStemmen.find(x => /^fr[-_]FR/i.test(x.lang) && x.localService)
+    || frStemmen.find(x => /^fr[-_]FR/i.test(x.lang)) || frStemmen[0] || null;
+  // Noor praat Vlaams als dat kan, anders Nederlands; liefst een natuurlijke vrouwenstem
+  const nl = v.filter(x => /^nl/i.test(x.lang));
+  nlStem = nl.find(x => isMooi(x) && /Dena/i.test(x.name)) || nl.find(x => isMooi(x) && /Fenna|Colette/i.test(x.name))
+    || nl.find(x => isMooi(x) && /^nl[-_]BE/i.test(x.lang)) || nl.find(isMooi)
+    || nl.find(x => /google/i.test(x.name)) || nl.find(x => /^nl[-_]BE/i.test(x.lang)) || nl.find(x => !/Frank/i.test(x.name)) || nl[0] || null;
+}
+if ('speechSynthesis' in window) { laadStemmen(); speechSynthesis.onvoiceschanged = laadStemmen; }
+// eigen stem per figuur (als het apparaat die heeft)
+function stemVoor(wie) {
+  if (S.stemNaam) return frStem;
+  const p = PERSONEN[wie];
+  for (const r of (p && p.stemmen) || []) { const v = frStemmen.find(x => isMooi(x) && r.test(x.name)); if (v) return v; }
+  return frStem;
+}
+
+// Spraak. Chrome breekt een zin soms halverwege af als de spraakopdracht wordt opgeruimd;
+// daarom bewaren we elke lopende opdracht tot hij klaar is. Geeft een belofte die klaar is als de zin uit is.
+const lopend = new Set();
+// HTML-codes zoals &#39; (apostrof) en <b> nooit voorlezen: altijd terug naar gewone tekst
+const gewoneTekst = t => /[<&]/.test(t) ? new DOMParser().parseFromString(String(t), 'text/html').documentElement.textContent : t;
+function zeg(tekst, { lang = 'fr-FR', stem = frStem, pitch = 1, rate = S.tempo, onderbreek = true } = {}) {
+  return new Promise(klaar => {
+    if (!('speechSynthesis' in window) || !tekst) return klaar();
+    tekst = gewoneTekst(tekst);
+    const bezig = speechSynthesis.speaking || speechSynthesis.pending;
+    if (onderbreek && bezig) speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(tekst);
+    u.lang = stem ? stem.lang : lang; if (stem) u.voice = stem;
+    u.rate = Math.max(0.5, Math.min(1.6, rate)); u.pitch = Math.max(0.5, Math.min(1.2, pitch));
+    lopend.add(u);
+    let af = false;
+    const einde = () => { if (af) return; af = true; lopend.delete(u); klaar(); };
+    u.onend = einde; u.onerror = einde;
+    setTimeout(einde, 2500 + tekst.length * 120 / u.rate);   // vangnet als de browser geen 'klaar' meldt
+    if (speechSynthesis.paused) speechSynthesis.resume();
+    if (onderbreek && bezig) setTimeout(() => speechSynthesis.speak(u), 150); else speechSynthesis.speak(u);
+  });
+}
+
+// Meer gevoel: elke zin eigen toonhoogte en tempo, gestuurd door leestekens en emoji's.
+const EMOJI = /[\u{1F300}-\u{1FAFF}☀-➿️‍]/gu;
+function gevoel(zin) {
+  let p = 0, r = 0;
+  if (/!/.test(zin)) { p += .05; r += .06; }                       // uitroep: enthousiast
+  if (/\?/.test(zin)) { p += .04; }                                  // vraag: omhoog
+  if (/\?!|!\?|😱|🤯|😮/u.test(zin)) { p += .08; r += .1; }        // verrast / geschrokken
+  if (/😂|😄|😆|🎉|🔥|😎|✨|🥳|💯/u.test(zin)) { p += .04; r += .05; } // vrolijk
+  if (/😢|😞|😔|🥺/u.test(zin)) { p -= .18; r -= .14; }             // verdrietig
+  if (/😤|😠/u.test(zin)) { p -= .06; r += .12; }                   // boos/ongeduldig
+  if (/\.\.\.|…|🤔/u.test(zin)) { r -= .16; p -= .04; }             // twijfel
+  return { p, r };
+}
+let spraakId = 0, huidigePraat = Promise.resolve();   // nieuwe zin stopt de rest van een oude zin
+async function zegMetGevoel(tekst, { stem, pitch = 1, rate = S.tempo, lang, onderbreek = true } = {}) {
+  const id = onderbreek ? ++spraakId : spraakId;
+  const zinnen = tekst.match(/[^.!?…]+(?:\.\.\.|[.!?…]+)?\s*[\u{1F300}-\u{1FAFF}☀-➿️‍\s]*/gu) || [tekst];
+  let eerste = true;
+  for (const z of zinnen) {
+    const schoon = z.replace(EMOJI, '').replace(/\.\.\./g, '…').trim();
+    if (!/\p{L}/u.test(schoon)) continue;
+    if (id !== spraakId) return;
+    const g = gevoel(z);
+    await zeg(schoon, { stem, lang, pitch: pitch + g.p, rate: rate * (1 + g.r), onderbreek: onderbreek && eerste });
+    eerste = false;
+  }
+}
+
+function spreek(w, pitch = 1) {
+  const tekst = typeof w === 'string' ? w : (w.say || w.fr);
+  spraakId++;
+  return zeg(tekst.replace(/\.\.\./g, '').replace(/[()]/g, '').replace(EMOJI, ''), { pitch });
+}
+// figuur praat: eigen stem, met gevoel, en een bewegende mond tot de zin echt uit is
+function spreekAls(wie, tekst) {
+  const p = PERSONEN[wie], stem = stemVoor(wie);
+  const basis = isMooi(stem) && stem !== frStem ? 1 : (p ? p.pitch : 1.05);   // eigen natuurlijke stem: toonhoogte niet verbuigen
+  const klaar = huidigePraat = zegMetGevoel(tekst.replace(/[()]/g, ''), { stem, pitch: basis });
+  const fig = document.querySelector(`.fig[data-wie="${wie}"]`);
+  if (fig) {
+    fig.classList.add('praat'); klaar.then(() => fig.classList.remove('praat'));
+    if (/^(salut|bonjour|au revoir|à demain|à bientôt|oui)/i.test(tekst)) { fig.classList.remove('zwaai'); void fig.getBBox(); fig.classList.add('zwaai'); setTimeout(() => fig.classList.remove('zwaai'), 1700); }
+  }
+  return klaar;
+}
+// Noor (je gids) leest voor in het Nederlands: achter de Franse zin aan, nooit eroverheen
+function spreekNL(tekst) {
+  if (!nlStem || !S.noorStem) return Promise.resolve();
+  tekst = gewoneTekst(tekst);
+  const id = spraakId;
+  return huidigePraat = huidigePraat.then(() => id === spraakId
+    ? zegMetGevoel(tekst, { stem: nlStem, lang: nlStem.lang, pitch: 1, rate: 1.02, onderbreek: false }) : null);
+}
+
+// ---------- geluidjes ----------
+let actx;
+function piep(tonen, duur = 0.12) {
+  if (!S.geluid) return;
+  try {
+    actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+    const t = actx.currentTime;
+    tonen.forEach((f, i) => {
+      const o = actx.createOscillator(), g = actx.createGain();
+      o.type = 'sine'; o.frequency.value = f;
+      g.gain.setValueAtTime(0.0001, t + i * duur);
+      g.gain.exponentialRampToValueAtTime(0.22, t + i * duur + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + i * duur + duur);
+      o.connect(g).connect(actx.destination);
+      o.start(t + i * duur); o.stop(t + i * duur + duur + 0.03);
+    });
+  } catch (e) {}
+}
+const piepGoed = () => piep([660, 880]);
+const piepFout = () => piep([300, 220], 0.15);
+
+function confetti() {
+  const kleuren = ['#2b59c3', '#e5484d', '#ffc83d', '#23a065', '#8b5cf6', '#f97316'];
+  for (let i = 0; i < 70; i++) {
+    const c = document.createElement('div'); c.className = 'confetti';
+    c.style.left = Math.random() * 100 + 'vw'; c.style.background = kleuren[i % kleuren.length];
+    c.style.animationDuration = (1.8 + Math.random() * 1.6) + 's'; c.style.animationDelay = Math.random() * 0.4 + 's';
+    document.body.appendChild(c); setTimeout(() => c.remove(), 4000);
+  }
+}
+
+// ---------- navigatie (ook de Android-terugknop gaat een scherm terug) ----------
+let timers = [], intervals = [], stapel = [];
+const later = (f, ms) => timers.push(setTimeout(f, ms));
+function opruimen() {
+  timers.forEach(clearTimeout); timers = []; intervals.forEach(clearInterval); intervals = [];
+  document.onkeydown = null; spraakId++;
+  if ('speechSynthesis' in window) speechSynthesis.cancel();
+}
+function naar(fn) { opruimen(); verlaatPodium(); stapel.push(fn); history.pushState({ d: stapel.length }, ''); fn(); window.scrollTo(0, 0); }
+window.addEventListener('popstate', () => { opruimen(); verlaatPodium(); stapel.pop(); (stapel[stapel.length - 1] || home)(); window.scrollTo(0, 0); });
+function terug() { if (stapel.length) history.back(); else home(); }
+const kopbalk = (titel, rechts = '') => `<div class="top"><button class="rond" id="terug" aria-label="Terug">←</button><h2>${titel}</h2><div>${rechts}</div></div>`;
+const balk = f => `<span class="balk"><i style="width:${Math.round(f * 100)}%"></i></span>`;
+const bindTerug = () => { $('#terug').onclick = terug; };
+const richtingKnop = () => `<div class="rij midden" style="margin-top:14px"><button class="chip" id="richting">${S.richting === 'fr' ? '🇫🇷 Frans → 🇳🇱 Nederlands' : '🇳🇱 Nederlands → 🇫🇷 Frans'} &nbsp;⇄</button></div>`;
+const bindRichting = cb => { $('#richting').onclick = () => { S.richting = S.richting === 'fr' ? 'nl' : 'fr'; bewaar(); opruimen(); cb(); }; };
+
+// ---------- welkom ----------
+function welkom() {
+  app.innerHTML = `<div class="wrap"><div class="welkom">
+    <div class="logo">🎮🇫🇷</div><h1>Bienvenue! 👋</h1><p class="sub">Frans leren als een game: missies, chats en battles. Hoe heet jij?</p>
+    <input id="naam" class="tekstveld" style="width:100%;margin-top:22px;text-align:center" maxlength="20" placeholder="Typ je naam" autocomplete="off">
+    <div class="rij"><button class="btn groen" id="go">Starten 🚀</button></div>
+    <button class="link" id="skip">Liever zonder naam</button></div></div>`;
+  const klaar = () => { S.naam = $('#naam').value.trim(); S.gevraagd = true; bewaar(); home(); };
+  $('#go').onclick = klaar;
+  $('#naam').onkeydown = e => { if (e.key === 'Enter') klaar(); };
+  $('#skip').onclick = () => { S.gevraagd = true; bewaar(); home(); };
+}
+
+// ---------- start ----------
+const tegel = (id, em, titel, sub, kleur) => `<button class="tegel ${kleur}" data-ga="${id}"><span class="em">${em}</span><b>${titel}</b><span>${sub}</span></button>`;
+let introGestart = false;
+function home() {
+  opruimen(); verlaatPodium(); stapel = [];
+  if (!S.gevraagd) return welkom();
+  if (!S.avatar) return avatarMaker(true);
+  if (!S.vriendAvatar) return avatarMaker(true, 'vriend');
+  if (!S.introGezien && !introGestart) { introGestart = true; return naar(() => speelScene('intro')); }
+  hub();
+}
+function oefenHome() {
+  opruimen();
+  const n = pool().length;
+  app.innerHTML = `<div class="wrap">
+    ${kopbalk('🎯 Oefenhoek')}
+    <h3>Welke lessen oefen je?</h3>
+    <div class="lessen">${LESSEN.map(l => { const st = lesSterren(l.nr), aan = S.lessen.includes(l.nr);
+      return `<button class="les ${aan ? 'aan' : ''}" data-les="${l.nr}"><span class="vink">${aan ? '✓' : ''}</span><b>Les ${l.nr}</b><span class="lsub">${esc(l.sub)}</span><span class="sterren">${sterHtml(st.s)}</span>${balk(st.m)}<span class="aantal">${l.woorden.length} woordjes</span></button>`; }).join('')}</div>
+    <h3>Wat wil je doen? <span class="klein">(${n} woordjes gekozen)</span></h3>
+    <div class="tegels">
+      ${tegel('flits', '🃏', 'Flitskaarten', 'Omdraaien en luisteren', 'blauw')}
+      ${tegel('keuze', '✅', 'Meerkeuze', 'Kies het goede antwoord', 'groen')}
+      ${tegel('typen', '⌨️', 'Typen', 'Schrijf het in het Frans', 'rood')}
+      ${tegel('memory', '🧠', 'Memory', 'Zoek de paren', 'paars')}
+      ${tegel('koppel', '⏱️', 'Koppelen', 'Zo snel als je kan!', 'oranje')}
+      ${tegel('lijst', '📖', 'Woordenlijst', 'Alles bekijken en horen', 'geel')}
+    </div></div>`;
+  $$('.les').forEach(b => b.onclick = () => {
+    const nr = +b.dataset.les;
+    if (S.lessen.includes(nr)) { if (S.lessen.length === 1) { b.classList.remove('schud'); void b.offsetWidth; b.classList.add('schud'); return; } S.lessen = S.lessen.filter(x => x !== nr); }
+    else S.lessen.push(nr);
+    bewaar(); oefenHome();
+  });
+  bindTerug();
+  const modi = { flits, keuze: meerkeuze, typen, memory, koppel: koppelen, lijst: woordenlijst };
+  $$('.tegel').forEach(b => b.onclick = () => naar(modi[b.dataset.ga]));
+}
+
+// ---------- flitskaarten ----------
+function flits() {
+  const lijst = kies(10); let i = 0, goed = 0;
+  function scherm() {
+    const w = lijst[i], r = S.richting;
+    const voor = r === 'fr' ? w.fr : w.nl, achter = r === 'fr' ? w.nl : w.fr;
+    app.innerHTML = `<div class="wrap">${kopbalk('🃏 Flitskaarten', `<span class="teller">${i + 1}/${lijst.length}</span>`)}${balk(i / lijst.length)}${richtingKnop()}
+      <div class="kaart" id="kaart"><div class="binnen">
+        <div class="kant"><span class="vlag">${r === 'fr' ? '🇫🇷 Frans' : '🇳🇱 Nederlands'}</span><div class="woord">${esc(voor)}</div><span class="tik">Tik om om te draaien</span></div>
+        <div class="kant achter"><span class="vlag">${r === 'fr' ? '🇳🇱 Nederlands' : '🇫🇷 Frans'}</span><div class="woord">${esc(achter)}</div></div>
+      </div></div>
+      <div class="rij midden"><button class="spreek" id="spreek" aria-label="Luister">🔊</button></div>
+      <div class="rij" id="knoppen"><button class="btn" id="draai">Draai om 🔄</button></div></div>`;
+    bindTerug(); bindRichting(scherm);
+    let om = false;
+    const draai = () => {
+      if (om) return; om = true; $('#kaart').classList.add('om'); if (r === 'nl') spreek(w);
+      $('#knoppen').innerHTML = `<button class="btn rood" id="nee">😅 Nog oefenen</button><button class="btn groen" id="ja">😎 Ik wist het!</button>`;
+      $('#nee').onclick = () => { markeer(w, false); volgende(); };
+      $('#ja').onclick = () => { markeer(w, true); goed++; volgende(); };
+    };
+    $('#kaart').onclick = draai; $('#draai').onclick = draai;
+    $('#spreek').onclick = () => spreek(w);
+    if (r === 'fr') later(() => spreek(w), 350);
+  }
+  const volgende = () => { i++; if (i >= lijst.length) einde({ goed, totaal: lijst.length, opnieuw: flits }); else { opruimen(); scherm(); } };
+  scherm();
+}
+
+// ---------- meerkeuze ----------
+function afleiders(w, n, veld, voorkeur) {
+  const bron = pool().length >= 8 ? pool() : WOORDEN;
+  const gezien = new Set([norm(w[veld])]), uit = [];
+  // eerst woordjes uit dezelfde set (voorkeur), daarna de rest
+  const kandidaten = (voorkeur ? [...schud(voorkeur.filter(x => x.id !== w.id)), ...schud(WOORDEN.filter(x => x.id !== w.id && !voorkeur.includes(x)))] : schud(bron.filter(x => x.id !== w.id))).sort((a, b) => (isZin(b) === isZin(w)) - (isZin(a) === isZin(w)));
+  for (const x of kandidaten) { const k = norm(x[veld]); if (!gezien.has(k)) { gezien.add(k); uit.push(x); } if (uit.length === n) break; }
+  return uit;
+}
+function meerkeuze() {
+  const lijst = kies(10); let i = 0, goed = 0;
+  function scherm() {
+    const w = lijst[i], r = S.richting, veld = r === 'fr' ? 'nl' : 'fr';
+    const opties = schud([w, ...afleiders(w, 3, veld)]);
+    app.innerHTML = `<div class="wrap">${kopbalk('✅ Meerkeuze', `<span class="teller">${i + 1}/${lijst.length}</span>`)}${balk(i / lijst.length)}${richtingKnop()}
+      <div class="vraag"><span class="vlag">${r === 'fr' ? '🇫🇷 Wat betekent dit?' : '🇳🇱 Hoe zeg je dit in het Frans?'}</span><div class="woord">${esc(r === 'fr' ? w.fr : w.nl)}</div>${r === 'fr' ? '<button class="spreek klein" id="spreek" aria-label="Luister">🔊</button>' : ''}</div>
+      <div class="opties">${opties.map((o, k) => `<button class="optie" data-k="${k}">${esc(o[veld])}</button>`).join('')}</div>
+      <div class="rij midden" id="verder"></div></div>`;
+    bindTerug(); bindRichting(scherm);
+    if (r === 'fr') { $('#spreek').onclick = () => spreek(w); later(() => spreek(w), 350); }
+    const knoppen = $$('.optie');
+    knoppen.forEach(b => b.onclick = () => {
+      const o = opties[+b.dataset.k];
+      knoppen.forEach(x => x.disabled = true);
+      knoppen[opties.indexOf(w)].classList.add('goed');
+      if (o === w) { goed++; markeer(w, true); piepGoed(); b.classList.add('pop'); later(() => spreek(w).then(() => later(volgende, 500)), 250); }
+      else {
+        markeer(w, false); piepFout(); b.classList.add('fout', 'schud'); later(() => spreek(w), 400);
+        $('#verder').innerHTML = '<button class="btn breed" id="vol">Volgende →</button>'; $('#vol').onclick = volgende;
+      }
+    });
+  }
+  const volgende = () => { i++; if (i >= lijst.length) einde({ goed, totaal: lijst.length, opnieuw: meerkeuze }); else { opruimen(); scherm(); } };
+  scherm();
+}
+
+// ---------- typen ----------
+function norm(s) {
+  return String(s).toLowerCase().replace(/[’`´]/g, "'").replace(/[.?!…,;:"«»/]/g, ' ').replace(/\s*'\s*/g, "'").replace(/\s+/g, ' ').trim();
+}
+const zonderAccent = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/œ/g, 'oe');
+function goedeAntwoorden(w) {
+  const set = new Set();
+  [w.fr, ...(w.alt || [])].forEach(b => { set.add(norm(b.replace(/[()]/g, ''))); set.add(norm(b.replace(/\([^)]*\)/g, ''))); });
+  set.delete(''); return [...set];
+}
+function controle(w, invoer) {
+  const n = norm(invoer), ok = goedeAntwoorden(w);
+  if (ok.includes(n)) return 'goed';
+  if (ok.map(zonderAccent).includes(zonderAccent(n))) return 'bijna';
+  return 'fout';
+}
+function hintTekst(w, stap) {
+  const bron = w.fr.replace(/[()]/g, '');
+  return bron.split(' ').map(woord => {
+    const letters = [...woord]; const toon = stap === 1 ? 1 : Math.ceil(letters.length / 2);
+    let teller = 0;
+    return letters.map(c => /[a-zà-ÿœ]/i.test(c) ? (teller++ < toon ? c : '_') : c).join('');
+  }).join('  ');
+}
+function typen() {
+  const lijst = kies(8); let i = 0, goed = 0;
+  function scherm() {
+    const w = lijst[i]; let hint = 0, hulp = false, klaar = false;
+    app.innerHTML = `<div class="wrap">${kopbalk('⌨️ Typen', `<span class="teller">${i + 1}/${lijst.length}</span>`)}${balk(i / lijst.length)}
+      <div class="vraag"><span class="vlag">🇳🇱 Schrijf in het Frans</span><div class="woord">${esc(w.nl)}</div></div>
+      <div class="hint" id="hint"></div>
+      <input id="in" class="invoer" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Typ hier...">
+      <div class="accenten">${["é", "è", "ê", "à", "â", "ç", "ô", "î", "ù", "û", "ë", "ï", "œ", "'"].map(a => `<button class="acc" data-a="${esc(a)}">${esc(a)}</button>`).join('')}</div>
+      <div class="rij" id="knoppen"><button class="btn wit" id="hintk">💡 Hint</button><button class="btn wit" id="luister">🔊 Luister</button><button class="btn groen" id="check">Controleer ✓</button></div>
+      <div id="uitslag"></div></div>`;
+    bindTerug();
+    const inp = $('#in');
+    $$('.acc').forEach(b => {
+      b.onpointerdown = e => e.preventDefault();
+      b.onclick = () => { const s = inp.selectionStart ?? inp.value.length, e = inp.selectionEnd ?? s; inp.setRangeText(b.dataset.a, s, e, 'end'); inp.focus(); };
+    });
+    $('#hintk').onclick = () => { if (klaar) return; hint = Math.min(2, hint + 1); hulp = true; $('#hint').textContent = hintTekst(w, hint); inp.focus(); };
+    $('#luister').onclick = () => { if (!klaar) hulp = true; spreek(w); };
+    const check = () => {
+      if (klaar) return volgende();
+      if (!inp.value.trim()) { inp.classList.remove('schud'); void inp.offsetWidth; inp.classList.add('schud'); return; }
+      klaar = true; inp.disabled = true;
+      const r = controle(w, inp.value);
+      let html;
+      if (r === 'goed') { goed++; markeer(w, true, hulp); piepGoed(); html = `<div class="uitslag goed">Super, helemaal goed! ✨<br><b>${esc(w.fr)}</b></div>`; }
+      else if (r === 'bijna') { goed++; markeer(w, true, true); piepGoed(); html = `<div class="uitslag bijna">Bijna! Let op de accentjes: <b>${esc(w.fr)}</b></div>`; }
+      else { markeer(w, false); piepFout(); html = `<div class="uitslag fout">Nog niet. Het is: <b>${esc(w.fr)}</b></div>`; }
+      $('#uitslag').innerHTML = html; later(() => spreek(w), 300);
+      $('#knoppen').innerHTML = '<button class="btn" id="vol">Volgende →</button>'; $('#vol').onclick = volgende;
+    };
+    $('#check').onclick = check;
+    document.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); check(); } };
+    later(() => inp.focus(), 150);
+  }
+  const volgende = () => { i++; if (i >= lijst.length) einde({ goed, totaal: lijst.length, opnieuw: typen }); else { opruimen(); scherm(); } };
+  scherm();
+}
+
+// ---------- memory ----------
+function memory() {
+  const n = Math.min(6, pool().length), ws = kies(n);
+  const kaarten = schud(ws.flatMap(w => [{ w, kant: 'fr' }, { w, kant: 'nl' }]));
+  let open = [], beurten = 0, paren = 0, bezig = false;
+  app.innerHTML = `<div class="wrap">${kopbalk('🧠 Memory', `<span class="teller" id="beurten">0 beurten</span>`)}
+    <p class="sub" style="text-align:center">Zoek het Franse woord en de Nederlandse vertaling die bij elkaar horen.</p>
+    <div class="mgrid">${kaarten.map((k, i) => `<button class="mk" data-i="${i}"><span class="in"><span class="z rug">?</span><span class="z vk ${k.kant}"><small>${k.kant === 'fr' ? '🇫🇷' : '🇳🇱'}</small>${esc(k.w[k.kant])}</span></span></button>`).join('')}</div></div>`;
+  bindTerug();
+  const el = $$('.mk');
+  el.forEach(b => b.onclick = () => {
+    const i = +b.dataset.i, k = kaarten[i];
+    if (bezig || b.classList.contains('open') || b.classList.contains('klaar')) return;
+    b.classList.add('open'); if (k.kant === 'fr') spreek(k.w);
+    open.push(i);
+    if (open.length < 2) return;
+    beurten++; $('#beurten').textContent = beurten + ' beurten';
+    const [a, c] = open; open = [];
+    if (kaarten[a].w === kaarten[c].w) {
+      el[a].classList.add('klaar'); el[c].classList.add('klaar'); piepGoed(); paren++;
+      if (kaarten[a].kant !== 'fr') spreek(kaarten[a].w);
+      if (paren === n) later(() => {
+        const sterren = beurten <= n + 2 ? 3 : beurten <= n * 2 ? 2 : 1;
+        einde({ tekst: `Alle paren gevonden in ${beurten} beurten!`, sterren, opnieuw: memory });
+      }, 900);
+    } else { bezig = true; later(() => { el[a].classList.remove('open'); el[c].classList.remove('open'); bezig = false; }, 1100); }
+  });
+}
+
+// ---------- koppelen tegen de klok ----------
+function koppelen() {
+  const alle = kies(Math.min(15, pool().length));
+  const rondes = []; for (let i = 0; i < alle.length; i += 5) rondes.push(alle.slice(i, i + 5));
+  let r = 0, straf = 0;
+  const start = Date.now();
+  const tijd = () => (Date.now() - start) / 1000 + straf;
+  function scherm() {
+    const ws = rondes[r]; let sel = null, over = ws.length;
+    const links = schud(ws), rechts = schud(ws);
+    app.innerHTML = `<div class="wrap">${kopbalk('⏱️ Koppelen', `<span class="klok" id="klok">${tijd().toFixed(1)} s</span>`)}${balk(r / rondes.length)}
+      <p class="sub" style="text-align:center">Ronde ${r + 1} van ${rondes.length}: tik een Frans woord en dan de vertaling.</p>
+      <div class="kolommen"><div class="kolom">${links.map(w => `<button class="kp fr" data-id="${w.id}" data-k="fr">${esc(w.fr)}</button>`).join('')}</div>
+      <div class="kolom">${rechts.map(w => `<button class="kp" data-id="${w.id}" data-k="nl">${esc(w.nl)}</button>`).join('')}</div></div></div>`;
+    bindTerug();
+    intervals.push(setInterval(() => { const k = $('#klok'); if (k) k.textContent = tijd().toFixed(1) + ' s'; }, 100));
+    $$('.kp').forEach(b => b.onclick = () => {
+      if (b.dataset.k === 'fr') spreek(WOORDEN.find(w => w.id === b.dataset.id));
+      if (!sel || sel.dataset.k === b.dataset.k) { if (sel) sel.classList.remove('sel'); sel = b === sel ? null : b; if (sel) sel.classList.add('sel'); return; }
+      if (sel.dataset.id === b.dataset.id) {
+        sel.classList.add('weg'); b.classList.add('weg'); piepGoed(); sel = null; over--;
+        if (!over) { r++; if (r < rondes.length) later(() => { opruimen(); scherm(); }, 450); else later(klaar, 450); }
+      } else {
+        straf += 2; piepFout();
+        [sel, b].forEach(x => { x.classList.remove('schud', 'sel'); void x.offsetWidth; x.classList.add('schud'); });
+        sel = null;
+        const s = document.createElement('div'); s.className = 'straf'; s.textContent = '+2 s'; document.body.appendChild(s); setTimeout(() => s.remove(), 900);
+      }
+    });
+  }
+  function klaar() {
+    const t = tijd(), perPaar = t / alle.length, sleutel = 'koppel-' + alle.length;
+    const oud = S.records[sleutel], record = !oud || t < oud;
+    if (record) { S.records[sleutel] = t; bewaar(); }
+    const sterren = perPaar <= 3 ? 3 : perPaar <= 5 ? 2 : 1;
+    einde({ tekst: `${alle.length} paren in ${t.toFixed(1)} seconden`, sterren, opnieuw: koppelen,
+      extra: `<p class="sub">${record ? '🏆 Nieuw record!' : 'Jouw record: ' + oud.toFixed(1) + ' s'}</p>` });
+  }
+  scherm();
+}
+
+// ---------- woordenlijst ----------
+function woordenlijst() {
+  app.innerHTML = `<div class="wrap">${kopbalk('📖 Woordenlijst')}<p class="sub">Tik op een woord om het te horen. De groene bolletjes laten zien hoe goed je het al kent.</p>
+    ${LESSEN.map(l => `<h3>Les ${l.nr}: ${esc(l.sub)}</h3><div class="lijst">${WOORDEN.filter(w => w.les === l.nr).map(w =>
+      `<button class="lrij" data-id="${w.id}"><span class="lfr">${esc(w.fr)}</span><span class="lnl">${esc(w.nl)}</span><span class="stip">${stippen(Math.min(lvl(w), 5))}</span><span>🔊</span></button>`).join('')}</div>`).join('')}</div>`;
+  bindTerug();
+  $$('.lrij').forEach(b => b.onclick = () => spreek(WOORDEN.find(w => w.id === b.dataset.id)));
+}
+
+// ---------- einde ----------
+function einde({ goed, totaal, tekst, sterren, opnieuw, extra = '' }) {
+  opruimen(); registreerDag();
+  if (sterren == null) { const p = goed / totaal; sterren = p >= 0.9 ? 3 : p >= 0.7 ? 2 : p >= 0.4 ? 1 : 0; }
+  const boodschap = ['Blijf oefenen, je kan het! 💪', 'Goed bezig! 👍', 'Heel goed! 🌟', 'Fantastisch! 🏆'][sterren];
+  app.innerHTML = `<div class="wrap einde">
+    <div class="grote-sterren">${[0, 1, 2].map(k => `<span class="ster ${k < sterren ? 'aan' : ''}" style="animation-delay:${k * 0.25}s">★</span>`).join('')}</div>
+    <h1>${boodschap}</h1><p class="sub">${tekst || `${goed} van de ${totaal} goed`}</p>${extra}
+    <div class="rij midden" style="margin-top:34px"><button class="btn wit" id="thuis">← Terug</button><button class="btn groen" id="nog">🔁 Nog een keer</button></div></div>`;
+  $('#thuis').onclick = terug;
+  $('#nog').onclick = () => { opruimen(); if (stapel.length) stapel[stapel.length - 1] = opnieuw; opnieuw(); window.scrollTo(0, 0); };
+  if (sterren >= 2) { confetti(); piep([523, 659, 784, 1047], 0.12); }
+}
+
+// ---------- instellingen ----------
+function instellingen() {
+  const geenStem = 'speechSynthesis' in window && !frStem;
+  app.innerHTML = `<div class="wrap">${kopbalk('⚙️ Instellingen')}
+    <div class="veld"><label for="naam">Jouw naam</label><input id="naam" class="tekstveld" maxlength="20" value="${esc(S.naam)}" placeholder="Typ je naam" autocomplete="off">
+      <div class="rij"><button class="btn groen" id="bewaarNaam">Naam bewaren</button></div></div>
+    <div class="veld"><label>Franse stem</label>
+      <div class="keuze"><button class="chip ${S.tempo < 0.8 ? 'aan' : ''}" data-t="0.7">🐢 Langzaam</button><button class="chip ${S.tempo >= 0.8 && S.tempo < 1 ? 'aan' : ''}" data-t="0.85">🙂 Normaal</button><button class="chip ${S.tempo >= 1 ? 'aan' : ''}" data-t="1">🐇 Snel</button></div>
+      ${frStemmen.length > 1 ? `<label style="margin-top:8px">Kies een stem <span class="klein">(breekt een stem af? probeer een andere)</span></label><div class="keuze">${frStemmen.map((v, k) => `<button class="chip ${frStem === v ? 'aan' : ''}" data-stem="${k}">${esc(v.name.replace(/Microsoft |Google |Samsung | Online \(Natural\)/g, '').slice(0, 28))}${v.localService ? '' : ' 🌐'}</button>`).join('')}</div>` : ''}
+      ${frStemmen.some(isMooi) ? '' : '<div class="melding">Tip: op een laptop klinken de stemmen veel natuurlijker en levendiger in de browser Microsoft Edge. Open de app daar eens.</div>'}
+      <div class="rij"><button class="btn wit" id="test">🔊 Test met een lange zin</button></div>
+      ${geenStem ? `<div class="melding">Er is nog geen Franse stem gevonden. Op de Samsung Tab: Instellingen > Algemeen beheer > Tekst-naar-spraak > kies Google spraakservices > tandwieltje > Spraakgegevens installeren > Frans (Frankrijk).</div>` : ''}</div>
+    <div class="veld"><label>Noor leest voor in het Nederlands</label>
+      <div class="keuze"><button class="chip ${S.noorStem ? 'aan' : ''}" data-c="1">🔊 Aan</button><button class="chip ${!S.noorStem ? 'aan' : ''}" data-c="0">🤫 Uit</button></div>
+      ${'speechSynthesis' in window && !nlStem ? '<div class="melding">Geen Nederlandse stem gevonden. Tips staan dan alleen als tekst in beeld.</div>' : ''}</div>
+    <div class="veld"><label>Geluidjes bij goed en fout</label>
+      <div class="keuze"><button class="chip ${S.geluid ? 'aan' : ''}" data-g="1">🔔 Aan</button><button class="chip ${!S.geluid ? 'aan' : ''}" data-g="0">🔕 Uit</button></div></div>
+    <div class="veld"><label>Opnieuw beginnen</label><p class="klein" style="margin:0">Wist alle sterren en voortgang. Je naam blijft staan.</p>
+      <div class="rij"><button class="btn rood" id="wis">Voortgang wissen</button></div></div></div>`;
+  bindTerug();
+  $('#bewaarNaam').onclick = () => { S.naam = $('#naam').value.trim(); bewaar(); $('#bewaarNaam').textContent = 'Bewaard ✓'; };
+  $$('[data-t]').forEach(b => b.onclick = () => { S.tempo = +b.dataset.t; bewaar(); instellingen(); spreek('Bonjour! Ça va très bien.'); });
+  $$('[data-c]').forEach(b => b.onclick = () => { S.noorStem = b.dataset.c === '1'; bewaar(); instellingen(); spreekNL('Hoi! Ik ben Noor. Ik help je met je Frans!'); });
+  $$('[data-g]').forEach(b => b.onclick = () => { S.geluid = b.dataset.g === '1'; bewaar(); instellingen(); piepGoed(); });
+  $('#test').onclick = () => spreekAls('hugo', 'Salut! Moi, je vais à la maison. Et toi? Tu vas où?! Ah... à la gare? Super! 😄');
+  $$('[data-stem]').forEach(b => b.onclick = () => { const v = frStemmen[+b.dataset.stem]; S.stemNaam = v.name; bewaar(); laadStemmen(); instellingen(); spreekAls('hugo', 'Bonjour! Je suis Hugo. Ça va très bien!'); });
+  $('#wis').onclick = () => { if (confirm('Weet je het zeker? Alle sterren en voortgang worden gewist.')) { Object.assign(S, { p: {}, streak: 0, laatsteDag: null, records: {} }); bewaar(); instellingen(); } };
+}
+
+// ---------- start ----------
+home();
+if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').catch(() => {});
+</script>
+</body>
+</html>
