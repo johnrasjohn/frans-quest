@@ -1048,6 +1048,11 @@ function instellingen() {
 
 // ---------- start ----------
 home();
+// op een tablet of telefoon: bij de eerste tik meteen het hele scherm vullen (geen balken), net een echte app
+if (matchMedia('(pointer: coarse)').matches && document.documentElement.requestFullscreen) {
+  const volScherm = () => { if (!document.fullscreenElement) document.documentElement.requestFullscreen({ navigationUI: 'hide' }).catch(() => {}); };
+  document.addEventListener('pointerdown', volScherm);
+}
 if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').catch(() => {});
 </script>
 </body>
