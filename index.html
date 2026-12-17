@@ -526,6 +526,7 @@ h3{text-transform:uppercase;letter-spacing:2px;font-size:.95rem;color:var(--mute
 <script src="werelden.js"></script>
 <script src="restaurant.js"></script>
 <script src="vakantie.js"></script>
+<script src="missies.js"></script>
 <script src="minispellen.js"></script>
 <script src="game.js"></script>
 <script>
@@ -547,6 +548,7 @@ let S = (() => { try { const s = JSON.parse(localStorage.getItem(OPSLAG)); if (s
 // eenmalig: Nederlandse voorleesstem uit (die werd steeds onderbroken door de Franse zinnen)
 if (!S.v5) { S.v5 = true; }
 if (!S.v6) { S.noorStem = true; S.v6 = true; }   // Noor leest voor met een eigen (vrouwen)stem
+if (!S.v7) { S.missieStand = {}; S.v7 = true; }   // missies zijn ingekort: oude tussenstanden passen niet meer
 S.lessen = S.lessen.filter(n => LESSEN.some(l => l.nr === n));
 if (!S.lessen.length) S.lessen = LESSEN.map(l => l.nr);
 const bewaar = () => localStorage.setItem(OPSLAG, JSON.stringify(S));

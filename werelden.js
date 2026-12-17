@@ -536,20 +536,83 @@ function speelScene(id) {
     if (s.t !== 'zeg') { P.wisBubbel(); P.focus(null); } else P.focus(s.wie);
     if (s.t === 'zoek') $$('#svg .obj').forEach(o => { o.classList.remove('gevonden'); o.classList.remove('wijs'); });
 
-    if (s.t === 'verteller') { if (s.geluid === 'bel') schoolbel(); P.verteller(s.nl, verderKnop()); bindVerder(); }
+    // verteller en gesprekken lopen vanzelf door (tikken mag ook); 🇳🇱 of 🔊 zet het even op pauze
+    const mijnStap = stap;
+    let pauze = false;
+    const vanzelfVerder = (belofte, rust) => belofte.then(() => later(() => { if (!pauze && stap === mijnStap) volgende(); }, rust));
+
+    if (s.t === 'verteller') {
+      if (s.geluid === 'bel') schoolbel();
+      P.verteller(s.nl, verderKnop()); bindVerder();
+      const leestijd = new Promise(r => setTimeout(r, 1400 + gewoneTekst(s.nl).length * 45));
+      vanzelfVerder(S.noorStem && nlStem ? Promise.all([huidigePraat, new Promise(r => setTimeout(r, 1200))]) : leestijd, 700);
+    }
 
     else if (s.t === 'zeg') {
       laatsteSpreker = s.wie;
-      const start = () => { P.bubbel(s.wie, s.fr, s.nl); spreekAls(s.wie, s.fr); };
+      const start = () => { P.bubbel(s.wie, s.fr, s.nl); vanzelfVerder(spreekAls(s.wie, s.fr), 1300); };
       if (s.kom && !P.zicht.has(s.wie)) { P.zicht.add(s.wie); P.tekenCast(s.wie); later(start, 800); } else start();
       P.paneel('', `<div class="rij"><button class="btn wit" id="nogeens">🔊 Nog eens</button><button class="btn wit" id="vertaal">🇳🇱 Wat betekent het?</button><button class="btn" id="verder">Verder →</button></div>`);
-      $('#nogeens').onclick = () => spreekAls(s.wie, s.fr);
-      $('#vertaal').onclick = () => { const n = $('#bnl'); if (n) n.hidden = false; };
+      $('#nogeens').onclick = () => { pauze = true; spreekAls(s.wie, s.fr); };
+      $('#vertaal').onclick = () => { pauze = true; const n = $('#bnl'); if (n) n.hidden = false; };
       bindVerder();
     }
 
+    // 🎧 luisteren: tekst niet in beeld, kies wat het betekent
+    else if (s.t === 'luister') {
+      laatsteSpreker = s.wie; P.focus(s.wie);
+      const hoor = () => { P.bubbel(s.wie, '🔊 . . .'); spreekAls(s.wie, s.fr); };
+      later(hoor, 250);
+      const opties = schud(s.opties.map((t, k) => ({ t, goed: k === 0 })));
+      P.paneel(`🎧 Luister goed! Wat zegt ${PERSONEN[s.wie].naam}?`,
+        `<div class="rij" style="margin-top:8px"><button class="btn wit" id="nogeens">🔊 Nog een keer horen</button></div><div class="dkeuzes">${opties.map((o, k) => `<button class="optie" data-k="${k}">${esc(o.t)}</button>`).join('')}</div><div id="na"></div>`);
+      $('#nogeens').onclick = hoor;
+      const knoppen = $$('.dkeuzes .optie');
+      knoppen.forEach(b => b.onclick = () => {
+        const o = opties[+b.dataset.k];
+        if (o.goed) {
+          knoppen.forEach(x => x.disabled = true); b.classList.add('goed', 'pop'); piepGoed();
+          P.bubbel(s.wie, s.fr, s.nl, true); P.reageer('blij'); P.sterErbij(b);
+          P.zetCoco('Goed geluisterd! 👂'); $('#na').innerHTML = verderKnop(); bindVerder();
+        } else {
+          fouten++; piepFout(); P.misser(); b.disabled = true; b.classList.add('fout'); schudEl(b);
+          P.zetCoco('Niet helemaal. Luister nog een keer!'); later(hoor, 600);
+        }
+      });
+    }
+
+    // ⌨️ typen: kort Frans antwoord, accenten mogen bijna goed
+    else if (s.t === 'typ') {
+      const w = { fr: s.antwoord, alt: s.alt || [] };
+      let hint = 0, klaarMet = false;
+      P.paneel(s.vraag, `<input id="typin" class="invoer" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Typ hier in het Frans...">
+        <div class="accenten">${['é', 'è', 'ê', 'à', 'â', 'ç', 'ô', 'î', 'û', "'"].map(a => `<button class="acc" data-a="${esc(a)}">${esc(a)}</button>`).join('')}</div>
+        <div class="rij" id="typknoppen"><button class="btn wit" id="hintk">💡 Hint</button><button class="btn groen" id="check">Check ✓</button></div><div id="na"></div>`);
+      const inp = $('#typin');
+      $$('.hud-onder .acc').forEach(b => { b.onpointerdown = e => e.preventDefault(); b.onclick = () => { const a = inp.selectionStart ?? inp.value.length, z = inp.selectionEnd ?? a; inp.setRangeText(b.dataset.a, a, z, 'end'); inp.focus(); }; });
+      $('#hintk').onclick = () => { hint = Math.min(2, hint + 1); P.zetCoco(`💡 Het begint zo: <b style="letter-spacing:3px">${esc(hintTekst(w, hint))}</b>`); inp.focus(); };
+      const check = () => {
+        if (klaarMet) return;
+        if (!inp.value.trim()) return schudEl(inp);
+        const r = controle(w, inp.value);
+        if (r === 'fout') {
+          fouten++; piepFout(); P.misser(); schudEl(inp); P.reageer('verward');
+          if (hint < 2) { hint++; P.zetCoco(`Nog niet. 💡 Het begint zo: <b style="letter-spacing:3px">${esc(hintTekst(w, hint))}</b>`); }
+          else P.zetCoco(`Het is <b>${esc(s.antwoord)}</b>. Typ het maar over!`);
+          return;
+        }
+        klaarMet = true; inp.disabled = true; piepGoed();
+        P.bubbel('ik', s.zeg || s.antwoord); spreekAls('ik', s.zeg || s.antwoord); P.reageer('blij'); P.sterErbij($('#check'));
+        P.zetCoco(r === 'bijna' ? `Bijna perfect! Let op de accentjes: <b>${esc(s.antwoord)}</b>` : 'Perfect getypt! ⌨️✨');
+        $('#typknoppen').remove(); $('#na').innerHTML = verderKnop(); bindVerder();
+      };
+      $('#check').onclick = check;
+      inp.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); check(); } };
+      later(() => inp.focus(), 300);
+    }
+
     else if (s.t === 'keuze') {
-      const opties = schud(s.opties), begin = Date.now(), mijnStap = stap;
+      const opties = schud(s.opties), begin = Date.now();
       let foutGehad = false;
       P.paneel(s.vraag, `<div class="snelbalk"><i></i><span>⚡ snel = bonus</span></div><div class="dkeuzes">${opties.map((o, k) => `<button class="optie" data-k="${k}">${esc(o.fr)}</button>`).join('')}</div><div id="na"></div>`);
       const knoppen = $$('.dkeuzes .optie');
