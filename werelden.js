@@ -404,24 +404,22 @@ function podium(sid, { titel, boven, onder }) {
 const vervangScherm = fn => { opruimen(); stapel[stapel.length - 1] = fn; fn(); };
 
 // ---------- woordjes leren, in de wereld zelf ----------
-// In porties van 4: eerst kennismaken, dan een mini-quiz over die 4 (Frans -> Nederlands, de makkelijke kant).
-// Als alle porties klaar zijn: eindronde met alle woorden van Nederlands -> Frans. Fout = komt in dezelfde ronde terug.
+// Per portie van 4: draaikaartjes, daarna steeds een ander spelletje (memory, ballonnen, luisteren, koppelen).
+// Tot slot een snelle finale: alle woorden koppelen tegen de klok.
 function leerWoorden(sid) {
   const sc = SCENES[sid], woorden = sceneWoorden(sid);
   const P = podium(sid, { titel: 'Woorden leren', boven: '📚 Training', onder: sc.titel });
   const juf = sc.cast.lea && !sc.cast.lea.weg ? 'lea' : Object.keys(sc.cast).find(k => !sc.cast[k].weg && k !== 'ik');
   const naam = PERSONEN[juf].naam;
-  // porties van 4 (een rest van 1 woord gaat bij de vorige portie)
   const porties = [];
   for (let k = 0; k < woorden.length; k += 4) porties.push(woorden.slice(k, k + 4));
   if (porties.length > 1 && porties[porties.length - 1].length === 1) porties[porties.length - 2].push(...porties.pop());
   const stappenTotaal = woorden.length * 3; let stappenGedaan = 0;
   const balkNu = () => P.zetBalk(stappenGedaan / stappenTotaal);
-  let pi = 0, i = 0, goedEind = 0;
   const bewaard = geleerd(sid) ? null : stand('leerStand', sid);
+  let pi = 0, i = 0, kaartenRij = [];
 
-  // draaikaartjes: Frans voorkant, tik = omdraaien naar Nederlands; "nog niet" = achteraan terug
-  let kaartenRij = [];
+  // draaikaartjes: Frans voorkant, tik = omdraaien; "nog niet" = achteraan terug
   function kennis() {
     if (!kaartenRij.length) { kaartenRij = [...porties[pi]]; zetStand('leerStand', sid, { pi }); }
     const w = kaartenRij[0], nieuwePortie = i === 0;
@@ -431,89 +429,72 @@ function leerWoorden(sid) {
     $('#speel').insertAdjacentHTML('beforeend', `<div class="draaiplek"><div class="kaart" id="kaart"><div class="binnen">
       <div class="kant"><span class="vlag">🇫🇷 Frans</span><div class="woord">${esc(w.fr)}</div><span class="tik">Tik om om te draaien</span></div>
       <div class="kant achter"><span class="vlag">🇳🇱 Nederlands</span><div class="woord">${esc(w.nl)}</div><div class="leer-nl">${esc(w.fr)}</div></div>
-    </div></div><div class="kaart-teller">Nog ${kaartenRij.length} ${kaartenRij.length === 1 ? 'kaartje' : 'kaartjes'} in deze stapel</div></div>`);
-    later(() => spreekAls(juf, w.say || w.fr), 300);
+    </div></div><div class="kaart-teller">Kaartje ${porties[pi].length - kaartenRij.length + 1} van ${porties[pi].length} · stapel ${pi + 1}/${porties.length}</div></div>`);
+    later(() => spreekAls(juf, w.say || w.fr), 250);
     const intro = !nieuwePortie ? '' : pi === 0
-      ? `Eerst de draaikaartjes, net als op school. 4 tegelijk. Luister naar ${naam}, zeg het hardop na en draai het kaartje om.`
-      : `Goed bezig! Nu de volgende ${porties[pi].length} kaartjes.`;
-    P.paneel(intro, `<div class="rij" id="kaartknoppen"><button class="btn wit" id="nogeens">🔊 Nog eens</button><button class="btn" id="draai">Draai om 🔄</button></div>`);
+      ? `Eerst ${porties[pi].length} draaikaartjes. Luister naar ${naam}, zeg het na en draai om. Daarna een spelletje!`
+      : `Volgende stapel: ${porties[pi].length} kaartjes.`;
+    P.paneel(intro, `<div class="rij" id="kaartknoppen"><button class="btn wit" id="nogeens">🔊</button><button class="btn" id="draai">Draai om 🔄</button></div>`);
     $('#nogeens').onclick = () => spreekAls(juf, w.say || w.fr);
     let om = false;
     const draai = () => {
       if (om) return; om = true; $('#kaart').classList.add('om'); piep([520, 700], 0.05);
-      $('#kaartknoppen').innerHTML = `<button class="btn wit" id="nogeens">🔊 Nog eens</button><button class="btn rood" id="nee">😅 Nog niet</button><button class="btn groen" id="ja">😎 Ken ik</button>`;
+      $('#kaartknoppen').innerHTML = `<button class="btn wit" id="nogeens">🔊</button><button class="btn rood" id="nee">😅 Nog niet</button><button class="btn groen" id="ja">😎 Ken ik</button>`;
       $('#nogeens').onclick = () => spreekAls(juf, w.say || w.fr);
       $('#nee').onclick = () => { opruimen(); markeer(w, false); kaartenRij.push(kaartenRij.shift()); kennis(); };
       $('#ja').onclick = () => {
         opruimen(); kaartenRij.shift(); stappenGedaan++;
         if (kaartenRij.length) return kennis();
         const k = $('.draaiplek'); if (k) k.remove();
-        rij = schud(porties[pi]).map(w => ({ w, r: 'fr', eerste: true })); ronde = 'mini';
-        P.paneel('Kleine test over deze kaartjes!', '<div class="rij"><button class="btn groen" id="start">Start →</button></div>');
-        $('#start').onclick = () => { opruimen(); vraag(); };
+        spelletje();
       };
     };
     $('#kaart').onclick = draai; $('#draai').onclick = draai;
   }
 
-  let rij = [], ronde = 'mini';
-  function vraag() {
-    const v = rij[0], w = v.w, veld = v.r === 'fr' ? 'nl' : 'fr';
-    const opties = schud([w, ...afleiders(w, 3, veld, ronde === 'mini' ? porties[pi] : woorden)]);
-    balkNu(); P.focus(juf);
-    if (v.r === 'fr') { P.bubbel(juf, w.fr + ' ?'); later(() => spreekAls(juf, w.say || w.fr), 250); }
-    else P.bubbel(juf, '🇳🇱 ' + w.nl + ' ?');
-    P.paneel(v.r === 'fr' ? 'Wat betekent dit in het Nederlands?' : 'Hoe zeg je dit in het Frans?',
-      `<div class="dkeuzes vier">${opties.map((o, k) => `<button class="optie" data-k="${k}">${esc(o[veld])}</button>`).join('')}</div><div id="na"></div>`);
-    const knoppen = $$('.dkeuzes .optie');
-    knoppen.forEach(b => b.onclick = () => {
-      const o = opties[+b.dataset.k];
-      knoppen.forEach(x => x.disabled = true); knoppen[opties.indexOf(w)].classList.add('goed');
-      rij.shift();
-      if (o === w) {
-        if (ronde === 'eind' && v.eerste) goedEind++;
-        stappenGedaan++; markeer(w, true); piepGoed(); b.classList.add('pop'); P.reageer('blij'); P.sterErbij(b);
-        later(() => spreek(w).then(() => later(verder, 500)), 250);
-      } else {
-        markeer(w, false); piepFout(); P.misser(); b.classList.add('fout', 'schud'); P.reageer('verward');
-        later(() => spreek(w), 400); rij.push({ w, r: v.r, eerste: false });
-        P.zetCoco(`Het is <b>${esc(w[veld])}</b>. Geen zorgen, die komt zo nog een keer.`);
-        $('#na').innerHTML = '<div class="rij"><button class="btn" id="vol">Volgende →</button></div>'; $('#vol').onclick = verder;
-      }
+  // na elke stapel een ander spelletje
+  function spelletje() {
+    const spel = MINISPELLEN[(pi + (sid.length % MINISPELLEN.length)) % MINISPELLEN.length];
+    balkNu(); P.focus(null); P.wisBubbel();
+    P.paneel(spel.uitleg, '');
+    let gemeld = false;
+    spel.fn(porties[pi], fouten => {
+      if (gemeld) return; gemeld = true;   // nooit twee keer doortellen
+      stappenGedaan += porties[pi].length; balkNu();
+      if (fouten === 0) { P.reageer('blij'); P.sterErbij(null); P.toast('🔥 Foutloos!'); } else P.reageer('blij');
+      pi++; i = 0; kaartenRij = [];
+      later(() => pi < porties.length ? kennis() : finaleIntro(), 900);
     });
   }
-  function verder() {
-    opruimen();
-    if (rij.length) return vraag();
-    if (ronde === 'mini') {
-      pi++; i = 0; kaartenRij = [];
-      if (pi < porties.length) return kennis();
-      // alle porties gehad: eindronde, nu van Nederlands naar Frans
-      ronde = 'eind'; rij = schud(woorden).map(w => ({ w, r: 'nl', eerste: true })); zetStand('leerStand', sid, { eind: true });
-      P.focus(juf); P.wisBubbel();
-      P.paneel(`Je kent ze nu allemaal een beetje! Laatste ronde: ${naam} zegt het in het Nederlands, jij kiest het Franse woord.`,
-        '<div class="rij"><button class="btn groen" id="start">Laatste ronde →</button></div>');
-      $('#start').onclick = () => { opruimen(); vraag(); };
-      return;
-    }
-    afgerond();
+
+  // snelle finale: alles koppelen tegen de klok
+  function finaleIntro() {
+    zetStand('leerStand', sid, { eind: true });
+    P.focus(juf); P.wisBubbel();
+    P.paneel(`Finale! 🏁 Koppel alle ${woorden.length} woorden zo snel als je kan. Lukt het onder de ${woorden.length * 4} seconden?`,
+      '<div class="rij"><button class="btn groen" id="start">Start de finale →</button></div>');
+    $('#start').onclick = () => {
+      opruimen(); P.paneel('', '');
+      koppelMini(woorden, (fouten, tijd) => afgerond(fouten, tijd), { klok: true, titel: '🏁 Finale' });
+    };
   }
-  function afgerond() {
+  function afgerond(fouten, tijd) {
     zetStand('leerStand', sid, null);
     if (!geleerd(sid)) geefXP(30);
     S.geleerd = S.geleerd || {}; S.geleerd[sid] = true; bewaar(); registreerDag(); P.zetBalk(1);
-    const p = goedEind / woorden.length;
-    P.feest({ kop: 'Missie vrijgespeeld! 🔓', tekst: `In de laatste ronde ${goedEind} van de ${woorden.length} meteen goed. De missie is nu open.`, sterrenNu: p >= 0.9 ? 3 : p >= 0.7 ? 2 : 1,
+    const snel = tijd <= woorden.length * 4;
+    const sterren = fouten <= 1 && snel ? 3 : fouten <= 3 ? 2 : 1;
+    P.feest({ kop: 'Missie vrijgespeeld! 🔓', tekst: `Finale in ${tijd.toFixed(1)} seconden, ${fouten === 0 ? 'zonder foutjes' : fouten + (fouten === 1 ? ' foutje' : ' foutjes')}${snel ? ' · binnen de tijd! ⚡' : ''}. De missie is nu open.`, sterrenNu: sterren,
       knoppen: [{ label: '🔁 Nog eens leren', kleur: 'wit', doe: () => vervangScherm(() => leerWoorden(sid)) },
                 { label: '▶ Start missie', kleur: 'groen', doe: () => vervangScherm(() => speelScene(sid)) }] });
   }
 
   // hervatten waar ze gebleven was
-  if (bewaard && bewaard.eind) { pi = porties.length - 1; stappenGedaan = woorden.length * 2; later(() => { P.toast('⏯ Verder waar je was'); verder(); }, 1900); }
+  if (bewaard && bewaard.eind) later(() => { P.toast('⏯ Verder waar je was'); finaleIntro(); }, 1300);
   else if (bewaard && bewaard.pi > 0 && bewaard.pi < porties.length) {
     pi = bewaard.pi; stappenGedaan = porties.slice(0, pi).reduce((a, x) => a + x.length * 2, 0);
-    later(() => { P.toast('⏯ Verder waar je was'); kennis(); }, 1900);
-  } else later(kennis, 1900);
+    later(() => { P.toast('⏯ Verder waar je was'); kennis(); }, 1300);
+  } else later(kennis, 1300);
 }
 
 // ---------- verhaal spelen ----------
@@ -532,7 +513,12 @@ function speelScene(id) {
   $('#svg').addEventListener('click', e => {
     const fig = e.target.closest('.fig');
     if (fig && !zoekModus) { const p = PERSONEN[fig.dataset.wie]; const zin = p.hoi[Math.floor(Math.random() * p.hoi.length)]; P.bubbel(fig.dataset.wie, zin); return spreekAls(fig.dataset.wie, zin); }
-    const obj = e.target.closest('.obj'); if (!obj) return;
+    const obj = e.target.closest('.obj');
+    if (!obj || (!zoekModus && ['zeg', 'verteller'].includes((sc.stappen[stap] || {}).t))) {
+      // gewoon ergens in de wereld tikken = verder (bij gesprekken en de verteller)
+      const v = $('#verder'); if (v && !zoekModus && ['zeg', 'verteller'].includes((sc.stappen[stap] || {}).t)) return v.click();
+      if (!obj) return;
+    }
     if (zoekModus) return zoekModus(obj.dataset.obj, obj);
     const info = OBJECTEN[obj.dataset.obj], l = $('#label');
     l.innerHTML = `<div class="label" style="left:${e.clientX}px;top:${e.clientY}px"><b>${esc(info.fr)}</b><span>${esc(info.nl)}</span></div>`;
@@ -656,5 +642,5 @@ function speelScene(id) {
       knoppen: [{ label: '← Terug', kleur: 'wit', doe: terug }, { label: '🔁 Nog een keer', kleur: 'groen', doe: () => vervangScherm(() => speelScene(id)) }] });
   }
 
-  later(() => { if (bewaard && stap > 0) P.toast('⏯ Verder waar je was'); doeStap(); }, 1900);
+  later(() => { if (bewaard && stap > 0) P.toast('⏯ Verder waar je was'); doeStap(); }, 1300);
 }
